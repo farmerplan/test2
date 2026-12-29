@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <div id="google_translate_element" class="notranslate-skip"></div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noarchive, noimageindex" />
+  <title>FarmerPlan — Crop Planning, Knowledge & Agri Shop</title>
+  <meta name="description" content="Calculate plant counts, succession planting, plot area (sq.m, rai, acre), expected yield, sow-plant-harvest dates, and ICS calendars." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23166534'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23bbf7d0' stroke-width='2'/%3E%3Ctext x='32' y='15' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EN%3C/text%3E%3Ctext x='32' y='56' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3ES%3C/text%3E%3Ctext x='11' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EW%3C/text%3E%3Ctext x='53' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EE%3C/text%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23dcfce7' font-size='13' font-weight='800'%3E366%3C/text%3E%3C/svg%3E" />
+ <style>
+  body { top: 0 !important; }
+  .goog-te-banner-frame.skiptranslate,
+  .goog-te-balloon-frame,
+  .goog-logo-link,
+  .goog-te-gadget span { display: none !important; }
+  .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
+  .goog-te-combo {
+    font: inherit;
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+ </style>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --primary: #166534;
+      --primary-hover: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0f766e;
+      --text: #142218;
+      --muted: #5b6d60;
+      --border: #dfe7df;
+      --badge-new: #65a30d;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(20, 34, 24, 0.06);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: #e8eee8;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      -webkit-user-select: auto;
+      -moz-user-select: auto;
+      user-select: auto;
+    }
+
+    .app-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(var(--nav-height) + 20px);
+      box-shadow: 0 0 32px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    /* Header Top Bar */
+    .top-header {
+      background: #ffffff;
+      padding: 12px 14px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-366 {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(22, 101, 52, 0.22);
+    }
+
+    .welcome-area h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .location-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: #eef3ee;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Live Date, Time & Visitor Bar */
+    .live-status-bar {
+      background: #14532d;
+      color: #f0fdf4;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-bottom: 1px solid #0f3f22;
+    }
+
+    .live-datetime {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-time-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+
+    .live-visitor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(220, 252, 231, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+      box-shadow: 0 0 6px #4ade80;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      padding: 14px 14px 20px;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(125deg, rgba(16, 65, 35, 0.9), rgba(22, 101, 52, 0.8)),
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Crect width='600' height='240' fill='%23166534'/%3E%3Cpath d='M0 180 Q150 120 300 170 T600 150 L600 240 L0 240 Z' fill='%2315803d' opacity='0.6'/%3E%3Cpath d='M0 210 Q200 160 400 200 T600 190 L600 240 L0 240 Z' fill='%2314532d' opacity='0.8'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top-text {
+      font-size: 0.82rem;
+      opacity: 0.94;
+      margin: 0 0 14px;
+    }
+
+    .hero-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-bottom-row h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.3;
+      max-width: 240px;
+    }
+
+    .btn-hero {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 2px 12px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .link-more {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Tools 6-Icon Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tool-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px 12px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .tool-item:active {
+      transform: scale(0.97);
+    }
+
+    .tool-item:hover {
+      border-color: var(--primary);
+    }
+
+    .tool-badge {
+      position: absolute;
+      top: -6px;
+      right: 6px;
+      background: var(--badge-new);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .tool-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: #f0f9f2;
+    }
+
+    .tool-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    /* Area White-Green Button */
+    .area-green-btn {
+      width: 100%;
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 4px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(22, 101, 52, 0.08);
+    }
+
+    .area-green-btn .area-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      opacity: 0.88;
+    }
+
+    .area-green-btn .area-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .area-green-btn .area-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    /* Promo Banner */
+    .promo-card {
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .promo-card h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: #14532d;
+    }
+
+    .promo-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #2f4f38;
+    }
+
+    .promo-emoji {
+      font-size: 2.3rem;
+      flex-shrink: 0;
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    select, input[type="number"], input[type="text"], input[type="date"], input[type="email"], input[type="password"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: -6px 0 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #ecfdf5;
+      color: var(--primary);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-danger-soft {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Fresh White Area Measurement Module */
+    .measure-screen {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow);
+    }
+
+    .measure-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .measure-back-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .measure-hero-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .measure-hero-card h2 {
+      margin: 10px 0 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .measure-hero-card p {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .measure-cta-btn {
+      width: 100%;
+      background: #f3f4f6;
+      color: #111827;
+      border: 1.5px solid #166534;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .measure-cta-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .hybrid-panel {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .compare-banner {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .gps-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .gps-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .saved-measure-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .saved-measure-empty {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #4b5563;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .empty-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffedd5;
+      color: #ea580c;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .measure-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Separate Feedback View */
+    .feedback-etiquette-banner {
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .feedback-etiquette-banner strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .feedback-etiquette-banner span {
+      font-size: 0.78rem;
+      color: #2f4f38;
+    }
+
+    .feedback-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .feedback-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-text {
+      margin: 6px 0 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .feedback-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .like-heart-btn {
+      border: 1.5px solid #fecdd3;
+      background: #fff1f2;
+      color: #be123c;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .like-heart-btn.liked {
+      background: #ffe4e6;
+      border-color: #fb7185;
+      color: #9f1239;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: #f8fbf8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: #2f4f38;
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid #e6eee6;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f1f6f1;
+      font-weight: 700;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-img {
+      height: 78px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      margin-bottom: 8px;
+    }
+
+    .product-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .product-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin: 2px 0 4px;
+      line-height: 1.25;
+    }
+
+    .product-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .listing-banner {
+      background: #ecfdf5;
+      border: 1px dashed #166534;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .listing-banner h4 {
+      margin: 0 0 2px;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+
+    .listing-banner p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Articles */
+    .article-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .article-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .article-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .article-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      height: var(--nav-height);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.05);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fafcfa;
+      font-size: 0.84rem;
+      gap: 8px;
+    }
+
+    .total-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .badge-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .security-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 14px 4px;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 14px);
+      transform: translateX(-50%);
+      background: #142218;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        user-select: auto;
+      }
+      .top-header, .live-status-bar, .bottom-nav, .toast, .security-note,
+      .measure-topbar, .measure-hero-card, .hybrid-panel, .measure-actions-row, .btn-danger-soft {
+        display: none !important;
+      }
+      .app-shell {
+        box-shadow: none;
+        max-width: 100%;
+        background: #ffffff;
+        padding-bottom: 0;
+      }
+      .tab-view {
+        display: block !important;
+        padding: 0;
+      }
+      #tab-home, #tab-plots, #tab-shop, #tab-knowledge, #tab-account, #tab-feedback {
+        display: none !important;
+      }
+      #tab-measure {
+        display: block !important;
+      }
+      .saved-measure-card {
+        break-inside: avoid;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- v1.3.5 START: Soil Buttons -->
+<!--<div id="fp-soil-toolbar" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">-->
+    <!-- v1.3.5 START: Soil Buttons content to center-->
+    <div id="fp-soil-toolbar" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0;">
+  <button type="button" id="fp-btn-ph" onclick="fpToggleSoilPanel('ph')">
+    1. ตรวจค่า pH ดิน (ก.ก./ไร่)
+  </button>
+  <button type="button" id="fp-btn-npk" onclick="fpToggleSoilPanel('npk')">
+    2. ตรวจธาตุ N-P-K (ก.ก./ไร่)
+  </button>
+</div>
+<!-- v1.3.5 END: Soil Buttons -->
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-left">
+        <!-- FarmerPlan 366 Compass Logo -->
+        <svg class="logo-366" viewBox="0 0 64 64" aria-label="FarmerPlan 366 Logo">
+          <circle cx="32" cy="32" r="31" fill="#166534" />
+          <circle cx="32" cy="32" r="27" fill="none" stroke="#bbf7d0" stroke-width="1.6" />
+          <path d="M32 7l2.6 5.2h-5.2zM57 32l-5.2 2.6v-5.2zM32 57l-2.6-5.2h5.2zM7 32l5.2-2.6v5.2z" fill="#ffffff" />
+          <text x="32" y="18" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">N</text>
+          <text x="51" y="34.5" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">E</text>
+          <text x="32" y="51.5" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">S</text>
+          <text x="13" y="34.5" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">W</text>
+          <circle cx="32" cy="32" r="11.5" fill="#14532d" stroke="#86efac" stroke-width="1.2" />
+          <text x="32" y="36" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">366</text>
+        </svg>
+
+        <div class="welcome-area">
+          <h1 id="headerWelcome">ยินดีต้อนรับ</h1>
+          <div class="location-sub">🌱 FarmerPlan • <span id="userGreetingName">ผู้ใช้งานทั่วไป</span></div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-pill">
+          <button type="button" class="lang-btn active" id="langThBtn" onclick="setLanguage('th')">TH</button>
+          <button type="button" class="lang-btn" id="langEnBtn" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="feedbackHeaderBtn" title="ความคิดเห็น" onclick="switchTab('feedback')">💬</button>
+        <button type="button" class="icon-btn" id="notifBtn" title="แจ้งเตือน" onclick="showToast(t('noNotif'))">🔔</button>
+      </div>
+    </header>
+
+    <!-- Live Calendar, Real-time Clock & Visitor Counter -->
+    <div class="live-status-bar" aria-live="polite">
+      <div class="live-datetime">
+        <span id="liveDateText">📅 -</span>
+        <span class="live-time-badge" id="liveTimeText">🕒 00:00:00</span>
+      </div>
+      <div class="live-visitor-pill">
+        <span class="live-dot"></span>
+        <span id="liveVisitorLabel">ผู้เข้าชม:</span>
+        <span id="liveVisitorCount">1,024</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <main id="tab-home" class="tab-view active">
+      <section class="hero-banner">
+        <p class="hero-top-text" id="heroTopText"></p>
+        <div class="hero-bottom-row">
+          <h2 id="heroHeadline"></h2>
+          <button type="button" class="btn-hero" id="heroCtaBtn" onclick="switchTab('plots')"></button>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h3 id="toolsHeading"></h3>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-item" onclick="switchTab('plots')">
+          <div class="tool-icon">🌾</div>
+          <div class="tool-label" id="toolPlan"></div>
+        </div>
+        <div class="tool-item" onclick="switchTab('measure')">
+          <div class="tool-icon">📐</div>
+          <div class="tool-label" id="toolArea"></div>
+        </div>
+        <div class="tool-item" onclick="switchTab('shop')">
+          <span class="tool-badge" id="badgeNew"></span>
+          <div class="tool-icon">🛒</div>
+          <div class="tool-label" id="toolShop"></div>
+        </div>
+        <div class="tool-item" onclick="downloadICS()">
+          <div class="tool-icon">📅</div>
+          <div class="tool-label" id="toolIcs"></div>
+        </div>
+        <div class="tool-item" onclick="switchTab('knowledge')">
+          <div class="tool-icon">📚</div>
+          <div class="tool-label" id="toolKnowledge"></div>
+        </div>
+        <div class="tool-item" onclick="switchTab('feedback')">
+          <div class="tool-icon">💬</div>
+          <div class="tool-label" id="toolFeedback"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3 id="featuredHeading"></h3>
+        <button type="button" class="link-more" id="viewAllBtn" onclick="switchTab('shop')"></button>
+      </div>
+
+      <div class="promo-card" onclick="switchTab('shop')">
+        <div>
+          <h4 id="promoTitle"></h4>
+          <p id="promoDesc"></p>
+        </div>
+        <div class="promo-emoji">🥬🧺</div>
+      </div>
+
+      <div class="article-card" onclick="switchTab('knowledge')" style="cursor:pointer;">
+        <div class="article-icon">💡</div>
+        <div>
+          <h4 id="homeTipTitle"></h4>
+          <p id="homeTipDesc"></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: MY PLOTS / PLANNER -->
+    <section id="tab-plots" class="tab-view">
+      <div class="card">
+        <h2 class="card-title">
+          <span id="secCalcTitle"></span>
+          <span class="badge-chip" id="cropTypeBadge"></span>
+        </h2>
+
+        <label for="cropSelect" id="lblCrop"></label>
+        <select id="cropSelect"></select>
+        <span class="hint" id="cropMetaHint"></span>
+
+        <div class="form-2col">
+          <div>
+            <label for="annualDemand" id="lblAnnualDemand"></label>
+            <input type="number" id="annualDemand" min="0.5" step="0.5" value="26" />
+          </div>
+          <div>
+            <label for="harvestInterval" id="lblInterval"></label>
+            <select id="harvestInterval">
+              <option value="7" selected data-i18n="every7"></option>
+              <option value="14" data-i18n="every14"></option>
+              <option value="30" data-i18n="every30"></option>
+              <option value="custom" data-i18n="customInterval"></option>
+            </select>
+          </div>
+        </div>
+
+        <div id="customIntervalWrap" style="display:none;">
+          <label for="customHarvestDays" id="lblCustomInterval"></label>
+          <input type="number" id="customHarvestDays" min="1" max="365" step="1" value="10" />
+        </div>
+
+        <div class="form-2col">
+          <div>
+            <label for="bufferRate" id="lblBuffer"></label>
+            <input type="number" id="bufferRate" min="0" max="80" step="5" value="15" />
+          </div>
+          <div>
+            <label for="startDate" id="lblStartDate"></label>
+            <input type="date" id="startDate" />
+          </div>
+        </div>
+
+        <div>
+          <label for="expectedYieldKg" id="lblExpectedYield"></label>
+          <input type="number" id="expectedYieldKg" min="0" step="0.01" value="0.00" />
+          <span class="hint" id="expectedYieldHint"></span>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnCalc" onclick="calculatePlan(true)"></button>
+        <button type="button" class="btn-secondary" id="btnSavePlot" onclick="addCurrentToSaved()"></button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span id="secResultTitle"></span>
+          <span class="badge-chip" id="resultCropTitle">-</span>
+        </h2>
+
+        <button type="button" class="area-green-btn" id="areaGreenBtn" onclick="switchTab('measure')">
+          <div>
+            <div class="area-label" id="areaBtnLabel"></div>
+            <div class="area-main" id="areaBtnMain">-</div>
+          </div>
+          <div class="area-sub" id="areaBtnSub">-</div>
+        </button>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label" id="lblPlantsPerBatch"></div>
+            <div class="stat-value" id="statPlantsPerBatch">-</div>
+            <div class="stat-sub" id="statBatchFreq">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="lblYieldPerHarvest"></div>
+            <div class="stat-value" id="statYieldPerHarvest">-</div>
+            <div class="stat-sub" id="unitKg1"></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="lblMaxPlants"></div>
+            <div class="stat-value" id="statMaxPlants">-</div>
+            <div class="stat-sub" id="unitPlants"></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="lblExpectedYieldStat"></div>
+            <div class="stat-value" id="statExpectedYield">-</div>
+            <div class="stat-sub" id="unitKg2"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-outline" id="btnDownloadIcs" onclick="downloadICS()"></button>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="thBatch"></th>
+                <th id="thSow"></th>
+                <th id="thPlant"></th>
+                <th id="thHarvest"></th>
+                <th id="thCount"></th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span id="secSavedTitle"></span>
+          <button type="button" class="btn-danger-soft" id="btnClearSaved" onclick="clearAllSavedPlans()"></button>
+        </h2>
+        <div id="savedListContainer"></div>
+        <div id="totalGardenSummary"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHOP (Zero-Cost Direct Directory) -->
+    <section id="tab-shop" class="tab-view">
+      <div class="section-head">
+        <h3 id="shopHeading"></h3>
+      </div>
+
+      <div class="listing-banner">
+        <div>
+          <h4 id="listingTitle"></h4>
+          <p id="listingDesc"></p>
+        </div>
+        <a class="btn-hero" style="padding:8px 12px; font-size:0.78rem; text-decoration:none;" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" id="listingBtn"></a>
+      </div>
+
+      <div class="filter-row" id="shopFilterRow">
+        <button type="button" class="chip-btn active" data-cat="all" onclick="setShopCategory('all')"></button>
+        <button type="button" class="chip-btn" data-cat="seeds" onclick="setShopCategory('seeds')"></button>
+        <button type="button" class="chip-btn" data-cat="supplies" onclick="setShopCategory('supplies')"></button>
+        <button type="button" class="chip-btn" data-cat="processed" onclick="setShopCategory('processed')"></button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- TAB 4: KNOWLEDGE -->
+    <section id="tab-knowledge" class="tab-view">
+      <div class="section-head">
+        <h3 id="knowledgeHeading"></h3>
+      </div>
+      <div class="article-card">
+        <div class="article-icon">🥬</div>
+        <div>
+          <h4 id="art1Title"></h4>
+          <p id="art1Desc"></p>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-icon">📏</div>
+        <div>
+          <h4 id="art2Title"></h4>
+          <p id="art2Desc"></p>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-icon">🔄</div>
+        <div>
+          <h4 id="art3Title"></h4>
+          <p id="art3Desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ACCOUNT -->
+    <section id="tab-account" class="tab-view">
+      <div class="card" id="authLoggedOutBox">
+        <h2 class="card-title" id="authTitle"></h2>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0;" id="authNote"></p>
+        <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label for="authName" id="lblAuthName"></label>
+        <input type="text" id="authName" />
+        <label for="authEmail" id="lblAuthEmail"></label>
+        <input type="email" id="authEmail" placeholder="name@example.com" />
+        <label for="authPassword" id="lblAuthPass"></label>
+        <input type="password" id="authPassword" placeholder="••••••" />
+        <button type="button" class="btn-primary" id="btnAuthSubmit" onclick="registerOrLogin()"></button>
+      </div>
+
+      <div class="card" id="authLoggedInBox" style="display:none;">
+        <h2 class="card-title" id="profileTitle"></h2>
+        <p style="margin:4px 0;"><strong id="lblProfileName"></strong> <span id="profileName">-</span></p>
+        <p style="margin:4px 0 14px;"><strong id="lblProfileEmail"></strong> <span id="profileEmail">-</span></p>
+        <button type="button" class="btn-danger-soft" style="width:100%; padding:10px;" id="btnLogout" onclick="logoutUser()"></button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" id="accountFeedbackCardTitle"></h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin:0 0 10px;" id="accountFeedbackCardDesc"></p>
+        <button type="button" class="btn-secondary" style="margin-top:0;" id="btnOpenFeedback" onclick="switchTab('feedback')"></button>
+      </div>
+    </section>
+
+    <!-- SEPARATE FEEDBACK / FEATURE REQUEST VIEW -->
+    <section id="tab-feedback" class="tab-view">
+      <div class="measure-screen">
+        <div class="measure-topbar">
+          <button type="button" class="measure-back-btn" onclick="switchTab('home')">← <span id="fbBackLabel"></span></button>
+          <strong style="font-size:0.95rem;" id="fbTopTitle"></strong>
+          <div class="lang-pill">
+            <button type="button" class="lang-btn active" id="fLangThBtn" onclick="setLanguage('th')">TH</button>
+            <button type="button" class="lang-btn" id="fLangEnBtn" onclick="setLanguage('en')">EN</button>
+          </div>
+        </div>
+
+        <div class="feedback-etiquette-banner">
+          <!-- Custom SVG Sprout + Heart Badge -->
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-label="Polite feedback icon" style="flex-shrink:0;">
+            <circle cx="24" cy="24" r="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5" />
+            <path d="M24 34 V21" stroke="#166534" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M24 23 C18 22 15 17 16 13 C21 13 24 17 24 23 Z" fill="#16a34a" />
+            <path d="M24 22 C30 21 33 16 32 12 C27 12 24 16 24 22 Z" fill="#22c55e" />
+            <circle cx="34" cy="15" r="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.2" />
+            <path d="M34 18.2 C31.5 16.5 30.8 14.6 32.1 13.7 C32.9 13.2 33.7 13.6 34 14.2 C34.3 13.6 35.1 13.2 35.9 13.7 C37.2 14.6 36.5 16.5 34 18.2 Z" fill="#e11d48" />
+          </svg>
+          <div>
+            <strong id="fbPoliteTitle"></strong>
+            <span id="fbPoliteDesc"></span>
+          </div>
+        </div>
+
+        <div class="feedback-summary-grid">
+          <div class="stat-box">
+            <div class="stat-label" id="fbTotalLabel"></div>
+            <div class="stat-value" id="fbTotalCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="fbLikesLabel"></div>
+            <div class="stat-value" id="fbLikesCount">0</div>
+          </div>
+        </div>
+
+        <div class="hybrid-panel">
+          <input type="text" id="hpFeedback" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="fbAuthor" id="lblFbAuthor"></label>
+          <input type="text" id="fbAuthor" />
+
+          <label for="fbCategory" id="lblFbCategory"></label>
+          <select id="fbCategory">
+            <option value="feature" data-i18n="fbCatFeature"></option>
+            <option value="crop" data-i18n="fbCatCrop"></option>
+            <option value="shop" data-i18n="fbCatShop"></option>
+            <option value="ui" data-i18n="fbCatUi"></option>
+          </select>
+
+          <label for="fbMessage" id="lblFbMessage"></label>
+          <textarea id="fbMessage" rows="3"></textarea>
+
+          <button type="button" class="btn-primary" id="btnSubmitFeedback" onclick="submitFeedback()"></button>
+        </div>
+
+        <div class="section-head" style="margin-top:8px;">
+          <h3 id="fbListHeading"></h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip-btn active" id="sortRecentBtn" onclick="setFeedbackSort('recent')"></button>
+            <button type="button" class="chip-btn" id="sortPopularBtn" onclick="setFeedbackSort('popular')"></button>
+          </div>
+        </div>
+
+        <div id="feedbackList"></div>
+      </div>
+    </section>
+
+    <!-- HYBRID AREA MEASUREMENT VIEW (Fresh White Theme) -->
+    <section id="tab-measure" class="tab-view">
+      <div class="measure-screen">
+        <div class="measure-topbar">
+          <button type="button" class="measure-back-btn" onclick="switchTab('home')">← <span id="measureBackLabel"></span></button>
+          <strong style="font-size:0.95rem;" id="measureTopTitle"></strong>
+          <div class="lang-pill">
+            <button type="button" class="lang-btn active" id="mLangThBtn" onclick="setLanguage('th')">TH</button>
+            <button type="button" class="lang-btn" id="mLangEnBtn" onclick="setLanguage('en')">EN</button>
+          </div>
+        </div>
+
+        <div class="measure-hero-card">
+          <svg width="148" height="92" viewBox="0 0 148 92" aria-label="Plot survey illustration">
+            <path d="M10 78 Q46 44 82 72 T140 62 L140 88 L10 88 Z" fill="#dcfce7" />
+            <path d="M22 78 Q62 56 102 74 L102 88 L22 88 Z" fill="#bbf7d0" />
+            <line x1="42" y1="30" x2="108" y2="38" stroke="#166534" stroke-width="2.5" stroke-dasharray="4 3" />
+            <circle cx="40" cy="24" r="6" fill="#14532d" />
+            <path d="M33 34 h14 l-2 24 h-10 z" fill="#16a34a" />
+            <line x1="40" y1="30" x2="40" y2="78" stroke="#0f766e" stroke-width="2.5" />
+            <circle cx="110" cy="30" r="6" fill="#14532d" />
+            <path d="M103 40 h14 l-2 24 h-10 z" fill="#15803d" />
+            <line x1="110" y1="38" x2="110" y2="78" stroke="#0f766e" stroke-width="2.5" />
+            <line x1="26" y1="54" x2="26" y2="78" stroke="#166534" stroke-width="2.5" />
+            <polygon points="26,54 42,59 26,64" fill="#22c55e" />
+          </svg>
+
+          <h2 id="measureHeroTitle"></h2>
+          <p id="measureHeroSub"></p>
+
+          <label for="measurePlotSelect" class="hp-field" style="position:static; opacity:1; text-align:left;"></label>
+          <select id="measurePlotSelect" onchange="updateMeasureCompareBanner()">
+            <option value="" id="measureSelectPlaceholder"></option>
+          </select>
+
+          <button type="button" class="measure-cta-btn active" id="btnToggleMapPanel" onclick="toggleHybridPanel()">
+            <span>🧭</span>
+            <span id="btnMapMyAreaText"></span>
+          </button>
+        </div>
+
+        <div class="compare-banner" id="measureCompareBanner">-</div>
+
+        <div class="hybrid-panel" id="hybridPanel">
+          <div class="mode-switch-row">
+            <button type="button" class="mode-btn active" id="modeManualBtn" onclick="setMeasureMode('manual')"></button>
+            <button type="button" class="mode-btn" id="modeGpsBtn" onclick="setMeasureMode('gps')"></button>
+          </div>
+
+          <label for="measurePlotName" id="lblMeasureName"></label>
+          <input type="text" id="measurePlotName" />
+
+          <div id="manualMeasureFields">
+            <div class="form-2col">
+              <div>
+                <label for="rectWidthM" id="lblRectWidth"></label>
+                <input type="number" id="rectWidthM" min="0.1" step="0.1" value="40" oninput="previewManualArea()" />
+              </div>
+              <div>
+                <label for="rectLengthM" id="lblRectLength"></label>
+                <input type="number" id="rectLengthM" min="0.1" step="0.1" value="40" oninput="previewManualArea()" />
+              </div>
+            </div>
+          </div>
+
+          <div id="gpsMeasureFields" style="display:none;">
+            <div class="gps-box">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--primary);" id="gpsStatusText">-</div>
+              <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;" id="gpsPointsList">-</div>
+              <div class="gps-actions">
+                <button type="button" class="btn-outline" id="btnAddGpsPoint" onclick="addGpsPoint()"></button>
+                <button type="button" class="btn-outline" id="btnUndoGpsPoint" onclick="undoGpsPoint()"></button>
+                <button type="button" class="btn-danger-soft" id="btnClearGpsPoints" onclick="clearGpsPoints()"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="total-box" id="measurePreviewBox" style="margin-bottom:10px;">-</div>
+          <button type="button" class="btn-primary" id="btnSaveMeasurement" onclick="saveMeasurement()"></button>
+        </div>
+
+        <div class="section-head" style="margin-top:12px;">
+          <h3 id="savedMeasureHeading"></h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline" style="width:auto; padding:5px 10px;" id="btnExportJson" onclick="exportMeasurementsJson()"></button>
+            <button type="button" class="btn-outline" style="width:auto; padding:5px 10px;" id="btnPrintMeasure" onclick="window.print()"></button>
+          </div>
+        </div>
+
+        <div id="savedMeasurementsList"></div>
+      </div>
+    </section>
+
+    <div class="security-note" id="securityNote">🔒 ระบบป้องกันการคัดลอกข้อมูลเบื้องต้นเปิดใช้งานอยู่</div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Bottom navigation">
+      <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span id="navHome"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="plots" onclick="switchTab('plots')">
+        <span class="nav-icon">🌱</span>
+        <span id="navPlots"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="shop" onclick="switchTab('shop')">
+        <span class="nav-icon">🛍️</span>
+        <span id="navShop"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="knowledge" onclick="switchTab('knowledge')">
+        <span class="nav-icon">📖</span>
+        <span id="navKnowledge"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="account" onclick="switchTab('account')">
+        <span class="nav-icon">👤</span>
+        <span id="navAccount"></span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // Basic client-side copy/inspect deterrent
+    (function enableBasicProtection() {
+      document.addEventListener("contextmenu", (e) => {
+        if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+          e.preventDefault();
+          showToast(t("protectedToast"));
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const key = e.key.toLowerCase();
+        const isInput = ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName);
+        if (
+          e.key === "F12" ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          ((e.ctrlKey || e.metaKey) && ["u", "s"].includes(key)) ||
+          (!isInput && (e.ctrlKey || e.metaKey) && key === "c")
+        ) {
+          e.preventDefault();
+          showToast(t("protectedToast"));
+        }
+      });
+    })();
+
+    const I18N = {
+      th: {
+        welcome: "ยินดีต้อนรับ",
+        guest: "ผู้ใช้งานทั่วไป",
+        noNotif: "ยังไม่มีการแจ้งเตือนใหม่",
+        visitorLabel: "ผู้เข้าชม:",
+        protectedToast: "ไม่อนุญาตให้คัดลอกหรือเปิดโค้ดหน้าเว็บนี้",
+        securityNote: "🔒 ระบบป้องกันการคัดลอกข้อมูลเบื้องต้นเปิดใช้งานอยู่",
+        heroTop: "รับคำแนะนำสำหรับแปลงของคุณ ช่วยวางแผนวันเพาะ วันปลูก วันเก็บผลผลิต และคำนวณพื้นที่แปลงแม่นยำ",
+        heroHeadline: "วางแผนการทำเกษตรสำหรับแปลงของคุณ ฟรี",
+        heroCta: "+ เพิ่มแปลงเพาะปลูก",
+        toolsHeading: "เครื่องมือ",
+        toolPlan: "วางแผนปลูก<br>หมุนเวียน",
+        toolArea: "วัดพื้นที่เพาะปลูก<br>(ตร.ม./ไร่/เอเคอร์)",
+        toolShop: "สินค้าเกษตร<br>& แปรรูป",
+        toolIcs: "ดาวน์โหลด<br>ปฏิทิน (.ics)",
+        toolKnowledge: "คลังความรู้<br>การปลูก",
+        toolFeedback: "ความคิดเห็น<br>& ข้อเสนอแนะ",
+        badgeNew: "ใหม่",
+        featuredHeading: "แนะนำสำหรับเกษตรกร",
+        viewAll: "ดูทั้งหมด >",
+        promoTitle: "ตลาดเกษตร & สินค้าแปรรูป FarmerPlan",
+        promoDesc: "กระดานฝากขายต้นทุน 0 บาท เชื่อมผู้ผลิตกับผู้ซื้อโดยตรง",
+        homeTipTitle: 'เทคนิคนับวันเก็บผลผลิตจาก "วันปลูก"',
+        homeTipDesc: "เช่น กะหล่ำปลี เพาะกล้า 21 วัน ย้ายลงแปลงแล้วนับไปอีก 65 วันเก็บตัดได้พอดี",
+        secCalcTitle: "1. คำนวณแผนการปลูก",
+        singleHarvest: "เก็บเกี่ยวครั้งเดียว",
+        continuousHarvest: "เก็บเกี่ยวต่อเนื่อง",
+        lblCrop: "เลือกชนิดพืช",
+        lblAnnualDemand: "ใช้จริงต่อปี (กก./ปี)",
+        lblInterval: "เก็บเกี่ยวทุก (วัน)",
+        every7: "ทุก 7 วัน",
+        every14: "ทุก 14 วัน",
+        every30: "ทุก 30 วัน",
+        customInterval: "กำหนดเอง (วัน)",
+        lblCustomInterval: "ระบุจำนวนวันรอบการเก็บเกี่ยว",
+        lblBuffer: "เผื่อสูญเสีย (%)",
+        lblStartDate: "วันที่เริ่มเพาะ",
+        lblExpectedYield: "น้ำหนักคาดว่าจะได้รับ (กก.)",
+        expectedYieldHint: "คำนวณอัตโนมัติ (ทศนิยม 2 ตำแหน่ง) แก้ไขเองได้เพื่อปรับแผน",
+        btnCalc: "คำนวณแผนการปลูก",
+        btnSavePlot: "+ บันทึกลงรายการแปลงของฉัน",
+        secResultTitle: "2. ผลลัพธ์พื้นที่ & ผลผลิต",
+        areaBtnLabel: "พื้นที่แปลงจากการคำนวณ (แตะเพื่อเปิดหน้าวัดพื้นที่)",
+        lblPlantsPerBatch: "ปลูกต่อรุ่น",
+        everyDays: "ทุก {n} วัน",
+        lblYieldPerHarvest: "ผลผลิตต่อรอบ",
+        lblMaxPlants: "ต้นสูงสุดในแปลง",
+        lblExpectedYieldStat: "น้ำหนักคาดว่าจะได้รับ",
+        unitKg: "กิโลกรัม",
+        unitPlants: "ต้น",
+        btnDownloadIcs: "📅 ดาวน์โหลดปฏิทิน (.ics)",
+        thBatch: "รุ่นที่",
+        thSow: "วันเริ่มเพาะ",
+        thPlant: "วันปลูก",
+        thHarvest: "วันเก็บผลผลิต",
+        thCount: "จำนวน (ต้น)",
+        secSavedTitle: "3. รายการแปลงของฉัน (รวมพื้นที่)",
+        btnClearSaved: "ล้างทั้งหมด",
+        noSaved: "ยังไม่มีรายการแปลงที่บันทึกไว้",
+        totalSummary: "รวมทั้งหมด {plants} ต้น • น้ำหนักคาดว่าจะได้รับ {kg} กิโลกรัม • {area}",
+        delBtn: "ลบ",
+        shopHeading: "ตลาดเกษตร & สินค้าแปรรูป (ติดต่อตรง)",
+        listingTitle: "เปิดรับฝากขายฟรี (ต้นทุน 0 บาท)",
+        listingDesc: "ส่งรูปสินค้า ราคา จังหวัด และลิงก์ LINE/เพจ มาลงรายการได้",
+        listingBtn: "ฝากขายฟรี",
+        catAll: "ทั้งหมด",
+        catSeeds: "เมล็ดพันธุ์",
+        catSupplies: "ปัจจัยการผลิต",
+        catProcessed: "สินค้าแปรรูป",
+        orderBtn: "ติดต่อร้านค้า",
+        knowledgeHeading: "คลังความรู้การเกษตร",
+        art1Title: "การนับวันเก็บผลผลิตกะหล่ำปลีให้แม่นยำ",
+        art1Desc: "เริ่มเพาะเมล็ดในถาดเพาะประมาณ 21 วัน เมื่อกล้าแข็งแรงจึงย้ายลงแปลง (วันปลูก) และนับจากวันปลูกไปอีก 65 วันจึงจะตัดเก็บผลผลิตได้",
+        art2Title: "วิธีแปลงหน่วยพื้นที่แปลงเกษตร",
+        art2Desc: "1 ไร่ = 1,600.00 ตร.ม. (4 งาน) และ 1 เอเคอร์ ≈ 4,046.86 ตร.ม. (~2.53 ไร่)",
+        art3Title: "หลักการปลูกหมุนเวียนตามปริมาณใช้จริง",
+        art3Desc: "แบ่งปลูกเป็นรุ่นย่อยตามความถี่เก็บเกี่ยว เพื่อให้มีผลผลิตสม่ำเสมอตลอดปี",
+        authTitle: "สมัครสมาชิก / เข้าสู่ระบบ",
+        authNote: "บันทึกข้อมูลเบื้องต้นไว้ในเครื่อง พร้อมต่อยอดเชื่อมฐานข้อมูลกลางในอนาคต",
+        lblAuthName: "ชื่อ-นามสกุล หรือ ชื่อสวน/ฟาร์ม",
+        authNamePh: "เช่น สวนลุงสมชาย",
+        lblAuthEmail: "อีเมล",
+        lblAuthPass: "รหัสผ่าน",
+        btnAuthSubmit: "เข้าสู่ระบบ / สมัครสมาชิก",
+        needEmail: "กรุณากรอกอีเมล",
+        botBlocked: "ตรวจพบการส่งข้อมูลผิดปกติ",
+        loginSuccess: "เข้าสู่ระบบเรียบร้อยแล้ว",
+        logoutSuccess: "ออกจากระบบแล้ว",
+        profileTitle: "ข้อมูลบัญชีสมาชิก",
+        lblProfileName: "ชื่อสวน/ผู้ใช้:",
+        lblProfileEmail: "อีเมล:",
+        btnLogout: "ออกจากระบบ",
+        accountFeedbackCardTitle: "กล่องความคิดเห็นและคำขอฟีเจอร์",
+        accountFeedbackCardDesc: "แยกหน้าต่างหากเพื่อดูภาพรวมว่าผู้ใช้อยากได้อะไรเพิ่มและกดหัวใจโหวต",
+        btnOpenFeedback: "เปิดหน้าความคิดเห็น",
+        navHome: "หน้าหลัก",
+        navPlots: "แปลงของฉัน",
+        navShop: "ร้านค้า",
+        navKnowledge: "ความรู้",
+        navAccount: "บัญชี",
+        icsDownloaded: "ดาวน์โหลดปฏิทิน (.ics) แล้ว",
+        savedToast: "บันทึกลงแปลงของฉันแล้ว",
+        cropMeta: "เพาะกล้า ~{nursery} วัน • หลังปลูก {field} วัน • ~{yield} กก./ต้น",
+        sqmUnit: "ตร.ม.",
+        raiUnit: "ไร่",
+        acreUnit: "เอเคอร์",
+        batchPrefix: "รุ่น",
+        icsSummary: "เริ่มเพาะ {crop} รุ่น {n} ({plants} ต้น, ~{kg} กก.)",
+        icsDesc: "วันเริ่มเพาะ: {sow} | วันปลูก: {plant} | วันเก็บผลผลิต: {harvest} | น้ำหนักคาดว่าจะได้รับ: {kg} กก.",
+        /* Measure View */
+        measureBackLabel: "กลับ",
+        measureTopTitle: "วัดพื้นที่เพาะปลูก",
+        measureHeroTitle: "วัดพื้นที่เพาะปลูกของคุณ",
+        measureHeroSub: "คำนวณพื้นที่เพาะปลูกของคุณ",
+        measureSelectPlaceholder: "เลือกพื้นที่เพาะปลูก",
+        btnMapMyAreaText: "ทำแผนที่เพาะปลูกของฉัน",
+        modeManual: "กรอกกว้าง × ยาว (ไวสุด)",
+        modeGps: "เดิน GPS ปักหมุด (Hybrid)",
+        lblMeasureName: "ชื่อพื้นที่เพาะปลูก",
+        measureNamePh: "เช่น แปลงกะหล่ำปลีทิศเหนือ",
+        lblRectWidth: "ความกว้าง (เมตร)",
+        lblRectLength: "ความยาว (เมตร)",
+        gpsStatusInit: "ปักหมุดอย่างน้อย 3 จุดเพื่อคำนวณพื้นที่จริง",
+        gpsPointsCount: "ปักแล้ว {n} จุด",
+        gpsNeedMore: "ต้องปักอย่างน้อย 3 จุดจึงจะคำนวณพื้นที่ได้",
+        gpsNotSupported: "เบราว์เซอร์นี้ไม่รองรับ GPS",
+        gpsDenied: "ไม่สามารถเข้าถึง GPS ได้ กรุณาใช้โหมดกรอกกว้าง × ยาว",
+        btnAddGpsPoint: "+ ปักจุด",
+        btnUndoGpsPoint: "ย้อนกลับ",
+        btnClearGpsPoints: "ล้างจุด",
+        measurePreview: "พื้นที่ประเมิน: {area}",
+        btnSaveMeasurement: "บันทึกการวัดไว้ในเครื่อง",
+        savedMeasureHeading: "การวัดพื้นที่เพาะปลูกที่บันทึกไว้",
+        savedMeasureEmpty: "การวัดพื้นที่เพาะปลูกที่บันทึกไว้ อยู่ที่นี่",
+        btnExportJson: "สำรองไฟล์",
+        btnPrintMeasure: "พิมพ์/PDF",
+        applyToPlanBtn: "นำไปวางแผนปลูก",
+        compareNone: "วางแผนก่อนเพื่อเทียบพื้นที่ หรือวัดพื้นที่ก่อนแล้วนำไปวางแผนปลูกได้เลย",
+        compareEnough: "เทียบกับแผน {crop} ({req} ไร่): พื้นที่เพียงพอ (เหลืออีก {diff} ไร่)",
+        compareShort: "เทียบกับแผน {crop} ({req} ไร่): ขาดอีก {diff} ไร่",
+        measureSavedToast: "บันทึกการวัดพื้นที่ในเครื่องแล้ว",
+        appliedToPlanToast: "ส่งพื้นที่ {rai} ไร่ไปคำนวณแผนปลูกแล้ว",
+        exportedJsonToast: "ดาวน์โหลดไฟล์สำรองในเครื่องแล้ว",
+        /* Feedback View */
+        fbBackLabel: "กลับ",
+        fbTopTitle: "ความคิดเห็น & ข้อเสนอแนะ",
+        fbPoliteTitle: "โปรดใช้ความสุภาพในการแสดงความคิดเห็น",
+        fbPoliteDesc: "ร่วมเสนอฟีเจอร์ พืชที่อยากให้เพิ่ม หรือสิ่งที่อยากให้ปรับปรุงใน FarmerPlan",
+        fbTotalLabel: "ข้อเสนอแนะทั้งหมด",
+        fbLikesLabel: "หัวใจรวม",
+        lblFbAuthor: "ชื่อผู้แสดงความคิดเห็น (ไม่บังคับ)",
+        fbAuthorPh: "เช่น เกษตรกรมือใหม่",
+        lblFbCategory: "หมวดข้อเสนอแนะ",
+        fbCatFeature: "ขอฟีเจอร์เพิ่ม",
+        fbCatCrop: "ขอเพิ่มชนิดพืช",
+        fbCatShop: "ร้านค้า / ฝากขาย",
+        fbCatUi: "หน้าตา / การใช้งาน",
+        lblFbMessage: "รายละเอียดความคิดเห็น",
+        fbMessagePh: "พิมพ์สิ่งที่อยากให้เพิ่มหรือปรับปรุง...",
+        btnSubmitFeedback: "ส่งความคิดเห็น",
+        fbListHeading: "ภาพรวมข้อเสนอแนะ",
+        sortRecent: "ล่าสุด",
+        sortPopular: "ยอดนิยม",
+        fbNeedMsg: "กรุณาพิมพ์ความคิดเห็นก่อนส่ง",
+        fbSubmittedToast: "ส่งความคิดเห็นเรียบร้อยแล้ว",
+        fbEmpty: "ยังไม่มีความคิดเห็นในเครื่องนี้ เริ่มต้นเสนอไอเดียแรกได้เลย"
+      },
+      en: {
+        welcome: "Welcome",
+        guest: "Guest User",
+        noNotif: "No new notifications",
+        visitorLabel: "Visitors:",
+        protectedToast: "Copying or inspecting this page is restricted.",
+        securityNote: "🔒 Basic client-side copy protection is active.",
+        heroTop: "Get guidance for your plots: plan sowing, transplanting, harvest dates, and plot area accurately.",
+        heroHeadline: "Plan farming for your plots for free",
+        heroCta: "+ Add Plot Plan",
+        toolsHeading: "Tools",
+        toolPlan: "Succession<br>Planner",
+        toolArea: "Measure Planting<br>Area",
+        toolShop: "Agri Shop<br>& Processed",
+        toolIcs: "Download<br>Calendar (.ics)",
+        toolKnowledge: "Farming<br>Knowledge",
+        toolFeedback: "Feedback<br>& Ideas",
+        badgeNew: "NEW",
+        featuredHeading: "Recommended for Growers",
+        viewAll: "View all >",
+        promoTitle: "FarmerPlan Agri Shop & Processed Goods",
+        promoDesc: "Zero-cost direct listing board connecting growers and buyers.",
+        homeTipTitle: 'Counting harvest days from "Transplant Date"',
+        homeTipDesc: "For example, cabbage: ~21 days in nursery, then 65 days after transplanting to harvest.",
+        secCalcTitle: "1. Crop Plan Calculator",
+        singleHarvest: "Single Harvest",
+        continuousHarvest: "Continuous Harvest",
+        lblCrop: "Select Crop",
+        lblAnnualDemand: "Annual Demand (kg/yr)",
+        lblInterval: "Harvest Every (days)",
+        every7: "Every 7 days",
+        every14: "Every 14 days",
+        every30: "Every 30 days",
+        customInterval: "Custom (days)",
+        lblCustomInterval: "Enter custom harvest interval (days)",
+        lblBuffer: "Loss Buffer (%)",
+        lblStartDate: "Sowing Start Date",
+        lblExpectedYield: "Expected Yield Weight (kg)",
+        expectedYieldHint: "Auto-calculated (2 decimals); editable to adjust plan",
+        btnCalc: "Calculate Plan",
+        btnSavePlot: "+ Save to My Plots",
+        secResultTitle: "2. Area & Yield Results",
+        areaBtnLabel: "Calculated Plot Area (tap to open area measurement)",
+        lblPlantsPerBatch: "Plants / Batch",
+        everyDays: "Every {n} days",
+        lblYieldPerHarvest: "Yield / Harvest",
+        lblMaxPlants: "Max Plants in Plot",
+        lblExpectedYieldStat: "Expected Yield Weight",
+        unitKg: "kg",
+        unitPlants: "plants",
+        btnDownloadIcs: "📅 Download Calendar (.ics)",
+        thBatch: "Batch",
+        thSow: "Sow Date",
+        thPlant: "Plant Date",
+        thHarvest: "Harvest Date",
+        thCount: "Plants",
+        secSavedTitle: "3. My Plots (Total Area)",
+        btnClearSaved: "Clear All",
+        noSaved: "No saved plots yet.",
+        totalSummary: "Total {plants} plants • Expected yield {kg} kg • {area}",
+        delBtn: "Delete",
+        shopHeading: "Agri Shop & Processed (Direct)",
+        listingTitle: "Free Listing (0 THB Cost)",
+        listingDesc: "Submit photos, price, province, and LINE/Page link.",
+        listingBtn: "List Free",
+        catAll: "All",
+        catSeeds: "Seeds",
+        catSupplies: "Supplies",
+        catProcessed: "Processed",
+        orderBtn: "Contact Seller",
+        knowledgeHeading: "Farming Knowledge Base",
+        art1Title: "Accurate Cabbage Harvest Timing",
+        art1Desc: "Sow in trays for ~21 days, transplant to the plot, then count ~65 days after transplanting to harvest.",
+        art2Title: "Converting Farm Area Units",
+        art2Desc: "1 Rai = 1,600.00 m² (4 Ngan) and 1 Acre ≈ 4,046.86 m² (~2.53 Rai).",
+        art3Title: "Succession Planting Basics",
+        art3Desc: "Stagger batches by harvest interval so you have steady supply all year.",
+        authTitle: "Sign Up / Sign In",
+        authNote: "Saved locally for now; ready for cloud sync in a future update.",
+        lblAuthName: "Full Name or Farm Name",
+        authNamePh: "e.g. Green Valley Farm",
+        lblAuthEmail: "Email",
+        lblAuthPass: "Password",
+        btnAuthSubmit: "Sign In / Sign Up",
+        needEmail: "Please enter an email address",
+        botBlocked: "Suspicious submission blocked",
+        loginSuccess: "Signed in successfully",
+        logoutSuccess: "Signed out",
+        profileTitle: "Member Account",
+        lblProfileName: "Farm / User:",
+        lblProfileEmail: "Email:",
+        btnLogout: "Sign Out",
+        accountFeedbackCardTitle: "Feedback & Feature Requests",
+        accountFeedbackCardDesc: "Dedicated view to see requested features and upvote with hearts.",
+        btnOpenFeedback: "Open Feedback Board",
+        navHome: "Home",
+        navPlots: "My Plots",
+        navShop: "Shop",
+        navKnowledge: "Learn",
+        navAccount: "Account",
+        icsDownloaded: "Calendar (.ics) downloaded",
+        savedToast: "Saved to My Plots",
+        cropMeta: "Nursery ~{nursery}d • Field {field}d • ~{yield} kg/plant",
+        sqmUnit: "m²",
+        raiUnit: "Rai",
+        acreUnit: "Acre",
+        batchPrefix: "Batch",
+        icsSummary: "Sow {crop} Batch {n} ({plants} plants, ~{kg} kg)",
+        icsDesc: "Sow: {sow} | Plant: {plant} | Harvest: {harvest} | Expected yield: {kg} kg",
+        /* Measure View */
+        measureBackLabel: "Back",
+        measureTopTitle: "Measure Planting Area",
+        measureHeroTitle: "Measure Your Planting Area",
+        measureHeroSub: "Calculate your planting area",
+        measureSelectPlaceholder: "Select planting area",
+        btnMapMyAreaText: "Map my planting area",
+        modeManual: "Width × Length (Fast)",
+        modeGps: "GPS Pins (Hybrid)",
+        lblMeasureName: "Planting Area Name",
+        measureNamePh: "e.g. North Cabbage Plot",
+        lblRectWidth: "Width (m)",
+        lblRectLength: "Length (m)",
+        gpsStatusInit: "Drop at least 3 pins to calculate real area",
+        gpsPointsCount: "{n} pins dropped",
+        gpsNeedMore: "Drop at least 3 pins to calculate area",
+        gpsNotSupported: "GPS is not supported in this browser",
+        gpsDenied: "GPS access failed; use Width × Length mode",
+        btnAddGpsPoint: "+ Pin",
+        btnUndoGpsPoint: "Undo",
+        btnClearGpsPoints: "Clear",
+        measurePreview: "Estimated area: {area}",
+        btnSaveMeasurement: "Save Measurement Locally",
+        savedMeasureHeading: "Saved planting area measurements",
+        savedMeasureEmpty: "Your saved planting area measurements will appear here.",
+        btnExportJson: "Backup",
+        btnPrintMeasure: "Print/PDF",
+        applyToPlanBtn: "Use in Crop Plan",
+        compareNone: "Plan a crop first to compare, or measure first and apply to your plan.",
+        compareEnough: "Vs {crop} plan ({req} Rai): Enough area (+{diff} Rai)",
+        compareShort: "Vs {crop} plan ({req} Rai): Short by {diff} Rai",
+        measureSavedToast: "Measurement saved on your device",
+        appliedToPlanToast: "Applied {rai} Rai to crop planner",
+        exportedJsonToast: "Local backup file downloaded",
+        /* Feedback View */
+        fbBackLabel: "Back",
+        fbTopTitle: "Feedback & Suggestions",
+        fbPoliteTitle: "Please be polite when leaving feedback",
+        fbPoliteDesc: "Suggest features, crops to add, or improvements for FarmerPlan.",
+        fbTotalLabel: "Total Ideas",
+        fbLikesLabel: "Total Hearts",
+        lblFbAuthor: "Your Name (Optional)",
+        fbAuthorPh: "e.g. Home Grower",
+        lblFbCategory: "Category",
+        fbCatFeature: "Feature Request",
+        fbCatCrop: "New Crop",
+        fbCatShop: "Shop / Listing",
+        fbCatUi: "UI / Usability",
+        lblFbMessage: "Your Feedback",
+        fbMessagePh: "Write what you would like to add or improve...",
+        btnSubmitFeedback: "Submit Feedback",
+        fbListHeading: "Community Overview",
+        sortRecent: "Recent",
+        sortPopular: "Top Hearts",
+        fbNeedMsg: "Please enter a comment before submitting",
+        fbSubmittedToast: "Feedback submitted",
+        fbEmpty: "No feedback yet. Share the first idea!"
+      }
+    };
+
+    const CROPS = [
+      { id: "cabbage", name: { th: "กะหล่ำปลี", en: "Cabbage" }, type: "single", nurseryDays: 21, fieldDays: 65, window: 14, yieldKg: 1.20, spacingCm: 45 },
+      { id: "green_oak", name: { th: "ผักสลัดกรีนโอ๊ค", en: "Green Oak Lettuce" }, type: "single", nurseryDays: 14, fieldDays: 30, window: 7, yieldKg: 0.15, spacingCm: 25 },
+      { id: "red_oak", name: { th: "ผักสลัดเรดโอ๊ค", en: "Red Oak Lettuce" }, type: "single", nurseryDays: 14, fieldDays: 30, window: 7, yieldKg: 0.14, spacingCm: 25 },
+      { id: "chinese_kale", name: { th: "คะน้า", en: "Chinese Kale" }, type: "single", nurseryDays: 14, fieldDays: 35, window: 10, yieldKg: 0.18, spacingCm: 25 },
+      { id: "pak_choi", name: { th: "กวางตุ้งฮ่องเต้", en: "Pak Choi" }, type: "single", nurseryDays: 10, fieldDays: 25, window: 7, yieldKg: 0.12, spacingCm: 20 },
+      { id: "chili", name: { th: "พริกขี้หนู", en: "Bird's Eye Chili" }, type: "continuous", nurseryDays: 25, fieldDays: 60, window: 120, yieldKg: 0.80, spacingCm: 50 },
+      { id: "tomato", name: { th: "มะเขือเทศเชอร์รี", en: "Cherry Tomato" }, type: "continuous", nurseryDays: 21, fieldDays: 50, window: 90, yieldKg: 1.50, spacingCm: 50 },
+      { id: "holy_basil", name: { th: "กะเพรา", en: "Holy Basil" }, type: "continuous", nurseryDays: 14, fieldDays: 30, window: 120, yieldKg: 0.60, spacingCm: 30 }
+    ];
+
+    const PRODUCTS = [
+      {
+        catKey: "seeds",
+        cat: { th: "เมล็ดพันธุ์", en: "Seeds" },
+        name: { th: "เมล็ดพันธุ์กะหล่ำปลี (ซอง)", en: "Cabbage Seeds (Packet)" },
+        seller: { th: "สวนดอยเขียว", en: "Doi Khiao Farm" },
+        province: { th: "แพร่", en: "Phrae" },
+        price: { th: "45.00 บาท", en: "45.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🥬"
+      },
+      {
+        catKey: "supplies",
+        cat: { th: "ปัจจัยการผลิต", en: "Supplies" },
+        name: { th: "ถาดเพาะกล้า 104 หลุม", en: "104-Cell Seedling Tray" },
+        seller: { th: "ร้านกล้าดีเกษตร", en: "Kla Dee Supplies" },
+        province: { th: "เชียงใหม่", en: "Chiang Mai" },
+        price: { th: "35.00 บาท", en: "35.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🪴"
+      },
+      {
+        catKey: "processed",
+        cat: { th: "สินค้าแปรรูป", en: "Processed" },
+        name: { th: "พริกขี้หนูอบแห้ง / ป่น (200 ก.)", en: "Dried / Ground Chili (200g)" },
+        seller: { th: "วิสาหกิจบ้านสวน", en: "Baan Suan Co-op" },
+        province: { th: "น่าน", en: "Nan" },
+        price: { th: "89.00 บาท", en: "89.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🌶️"
+      },
+      {
+        catKey: "processed",
+        cat: { th: "สินค้าแปรรูป", en: "Processed" },
+        name: { th: "กะเพราอบแห้งพร้อมปรุง (100 ก.)", en: "Dried Holy Basil (100g)" },
+        seller: { th: "ครัวเรือนเกษตร", en: "Homestead Herbs" },
+        province: { th: "ลำปาง", en: "Lampang" },
+        price: { th: "65.00 บาท", en: "65.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🌿"
+      }
+    ];
+
+    const MONTHS_SHORT = {
+      th: ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."],
+      en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    };
+
+    const SQM_PER_RAI = 1600;
+    const SQM_PER_ACRE = 4046.8564224;
+
+    let currentLang = "th";
+    let shopCategory = "all";
+    let feedbackSort = "recent";
+    let savedPlans = [];
+    let savedMeasurements = [];
+    let feedbackItems = [];
+    let likedFeedbackIds = [];
+    let gpsPoints = [];
+    let measureMode = "manual";
+    let hybridPanelOpen = true;
+    let latestPlan = null;
+    let manualExpectedYield = null;
+    let toastTimer = null;
+    let visitorCount = 1024;
+
+    function formatDec2(val) {
+      const n = Number(val);
+      return (Number.isFinite(n) ? n : 0).toFixed(2);
+    }
+
+    function t(key, vars = {}) {
+      let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.th[key] || key;
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
+      });
+      return str;
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const d = now.getDate();
+      const m = MONTHS_SHORT[currentLang][now.getMonth()];
+      const y = currentLang === "th" ? now.getFullYear() + 543 : now.getFullYear();
+      const yearLabel = currentLang === "th" ? `พ.ศ. ${y}` : `${y}`;
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("liveDateText").textContent = `📅 ${d} ${m} ${yearLabel}`;
+      document.getElementById("liveTimeText").textContent = `🕒 ${hh}:${mm}:${ss}`;
+    }
+
+    function initVisitorCounter() {
+      const stored = Number(localStorage.getItem("fp_visitor_total") || "0");
+      const base = stored >= 1024 ? stored + 1 : 1024 + Math.floor(Math.random() * 150) + 1;
+      visitorCount = base;
+      localStorage.setItem("fp_visitor_total", String(visitorCount));
+      document.getElementById("liveVisitorCount").textContent = visitorCount.toLocaleString();
+      setInterval(() => {
+        if (Math.random() < 0.35) {
+          visitorCount += 1;
+          localStorage.setItem("fp_visitor_total", String(visitorCount));
+          document.getElementById("liveVisitorCount").textContent = visitorCount.toLocaleString();
+        }
+      }, 15000);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2300);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add("active");
+      if (tabName === "measure") {
+        syncMeasureSelect();
+        updateMeasureCompareBanner();
+        previewManualArea();
+      } else if (tabName === "feedback") {
+        renderFeedback();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyLanguageUI() {
+      document.documentElement.lang = currentLang;
+      ["langThBtn", "mLangThBtn", "fLangThBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", currentLang === "th");
+      });
+      ["langEnBtn", "mLangEnBtn", "fLangEnBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", currentLang === "en");
+      });
+
+      const mapText = {
+        headerWelcome: "welcome",
+        liveVisitorLabel: "visitorLabel",
+        securityNote: "securityNote",
+        heroTopText: "heroTop",
+        heroHeadline: "heroHeadline",
+        heroCtaBtn: "heroCta",
+        toolsHeading: "toolsHeading",
+        badgeNew: "badgeNew",
+        featuredHeading: "featuredHeading",
+        viewAllBtn: "viewAll",
+        promoTitle: "promoTitle",
+        promoDesc: "promoDesc",
+        homeTipTitle: "homeTipTitle",
+        homeTipDesc: "homeTipDesc",
+        secCalcTitle: "secCalcTitle",
+        lblCrop: "lblCrop",
+        lblAnnualDemand: "lblAnnualDemand",
+        lblInterval: "lblInterval",
+        lblCustomInterval: "lblCustomInterval",
+        lblBuffer: "lblBuffer",
+        lblStartDate: "lblStartDate",
+        lblExpectedYield: "lblExpectedYield",
+        expectedYieldHint: "expectedYieldHint",
+        btnCalc: "btnCalc",
+        btnSavePlot: "btnSavePlot",
+        secResultTitle: "secResultTitle",
+        areaBtnLabel: "areaBtnLabel",
+        lblPlantsPerBatch: "lblPlantsPerBatch",
+        lblYieldPerHarvest: "lblYieldPerHarvest",
+        lblMaxPlants: "lblMaxPlants",
+        lblExpectedYieldStat: "lblExpectedYieldStat",
+        unitKg1: "unitKg",
+        unitKg2: "unitKg",
+        unitPlants: "unitPlants",
+        btnDownloadIcs: "btnDownloadIcs",
+        thBatch: "thBatch",
+        thSow: "thSow",
+        thPlant: "thPlant",
+        thHarvest: "thHarvest",
+        thCount: "thCount",
+        secSavedTitle: "secSavedTitle",
+        btnClearSaved: "btnClearSaved",
+        shopHeading: "shopHeading",
+        listingTitle: "listingTitle",
+        listingDesc: "listingDesc",
+        listingBtn: "listingBtn",
+        knowledgeHeading: "knowledgeHeading",
+        art1Title: "art1Title",
+        art1Desc: "art1Desc",
+        art2Title: "art2Title",
+        art2Desc: "art2Desc",
+        art3Title: "art3Title",
+        art3Desc: "art3Desc",
+        authTitle: "authTitle",
+        authNote: "authNote",
+        lblAuthName: "lblAuthName",
+        lblAuthEmail: "lblAuthEmail",
+        lblAuthPass: "lblAuthPass",
+        btnAuthSubmit: "btnAuthSubmit",
+        profileTitle: "profileTitle",
+        lblProfileName: "lblProfileName",
+        lblProfileEmail: "lblProfileEmail",
+        btnLogout: "btnLogout",
+        accountFeedbackCardTitle: "accountFeedbackCardTitle",
+        accountFeedbackCardDesc: "accountFeedbackCardDesc",
+        btnOpenFeedback: "btnOpenFeedback",
+        navHome: "navHome",
+        navPlots: "navPlots",
+        navShop: "navShop",
+        navKnowledge: "navKnowledge",
+        navAccount: "navAccount",
+        measureBackLabel: "measureBackLabel",
+        measureTopTitle: "measureTopTitle",
+        measureHeroTitle: "measureHeroTitle",
+        measureHeroSub: "measureHeroSub",
+        measureSelectPlaceholder: "measureSelectPlaceholder",
+        btnMapMyAreaText: "btnMapMyAreaText",
+        modeManualBtn: "modeManual",
+        modeGpsBtn: "modeGps",
+        lblMeasureName: "lblMeasureName",
+        lblRectWidth: "lblRectWidth",
+        lblRectLength: "lblRectLength",
+        btnAddGpsPoint: "btnAddGpsPoint",
+        btnUndoGpsPoint: "btnUndoGpsPoint",
+        btnClearGpsPoints: "btnClearGpsPoints",
+        btnSaveMeasurement: "btnSaveMeasurement",
+        savedMeasureHeading: "savedMeasureHeading",
+        btnExportJson: "btnExportJson",
+        btnPrintMeasure: "btnPrintMeasure",
+        fbBackLabel: "fbBackLabel",
+        fbTopTitle: "fbTopTitle",
+        fbPoliteTitle: "fbPoliteTitle",
+        fbPoliteDesc: "fbPoliteDesc",
+        fbTotalLabel: "fbTotalLabel",
+        fbLikesLabel: "fbLikesLabel",
+        lblFbAuthor: "lblFbAuthor",
+        lblFbCategory: "lblFbCategory",
+        lblFbMessage: "lblFbMessage",
+        btnSubmitFeedback: "btnSubmitFeedback",
+        fbListHeading: "fbListHeading",
+        sortRecentBtn: "sortRecent",
+        sortPopularBtn: "sortPopular"
+      };
+
+      Object.entries(mapText).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(key);
+      });
+
+      const mapHtml = {
+        toolPlan: "toolPlan",
+        toolArea: "toolArea",
+        toolShop: "toolShop",
+        toolIcs: "toolIcs",
+        toolKnowledge: "toolKnowledge",
+        toolFeedback: "toolFeedback"
+      };
+      Object.entries(mapHtml).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = t(key);
+      });
+
+      const catLabels = { all: "catAll", seeds: "catSeeds", supplies: "catSupplies", processed: "catProcessed" };
+      document.querySelectorAll("#shopFilterRow .chip-btn").forEach(btn => {
+        const c = btn.getAttribute("data-cat");
+        btn.textContent = t(catLabels[c]);
+        btn.classList.toggle("active", c === shopCategory);
+      });
+
+      document.querySelectorAll("#harvestInterval option, #fbCategory option").forEach(opt => {
+        const k = opt.getAttribute("data-i18n");
+        if (k) opt.textContent = t(k);
+      });
+
+      document.getElementById("authName").placeholder = t("authNamePh");
+      document.getElementById("measurePlotName").placeholder = t("measureNamePh");
+      document.getElementById("fbAuthor").placeholder = t("fbAuthorPh");
+      document.getElementById("fbMessage").placeholder = t("fbMessagePh");
+      document.getElementById("notifBtn").title = t("noNotif");
+      updateLiveClock();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      applyLanguageUI();
+      populateCropOptions(document.getElementById("cropSelect").value);
+      calculatePlan(false);
+      renderSaved();
+      renderProducts();
+      updateAuthUI();
+      syncMeasureSelect();
+      updateMeasureCompareBanner();
+      renderMeasurements();
+      previewManualArea();
+      renderFeedback();
+    }
+
+    function setShopCategory(cat) {
+      shopCategory = cat;
+      applyLanguageUI();
+      renderProducts();
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      return new Date(now - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+    }
+
+    function addDays(dateStr, days) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + Number(days));
+      return dt;
+    }
+
+    function formatDateDisplay(dateObj) {
+      const mLabel = MONTHS_SHORT[currentLang][dateObj.getMonth()];
+      return currentLang === "th"
+        ? `${dateObj.getDate()} ${mLabel} ${dateObj.getFullYear() + 543}`
+        : `${mLabel} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+    }
+
+    function formatDateICS(dateObj) {
+      return `${dateObj.getFullYear()}${String(dateObj.getMonth()+1).padStart(2,"0")}${String(dateObj.getDate()).padStart(2,"0")}`;
+    }
+
+    function formatAreas(sqm) {
+      const sqmStr = formatDec2(sqm);
+      const rai = formatDec2(sqm / SQM_PER_RAI);
+      const acre = formatDec2(sqm / SQM_PER_ACRE);
+      return {
+        sqmStr,
+        rai,
+        acre,
+        inline: `${sqmStr} ${t("sqmUnit")} • ${rai} ${t("raiUnit")} • ${acre} ${t("acreUnit")}`
+      };
+    }
+
+    function updateAreaButton(sqm) {
+      const a = formatAreas(sqm);
+      document.getElementById("areaBtnMain").textContent = `${a.sqmStr} ${t("sqmUnit")}`;
+      document.getElementById("areaBtnSub").textContent = `${a.rai} ${t("raiUnit")} • ${a.acre} ${t("acreUnit")}`;
+    }
+
+    function populateCropOptions(selectedId) {
+      const sel = document.getElementById("cropSelect");
+      sel.innerHTML = "";
+      CROPS.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name[currentLang];
+        sel.appendChild(opt);
+      });
+      sel.value = selectedId || "cabbage";
+    }
+
+    function getSelectedIntervalDays() {
+      const selVal = document.getElementById("harvestInterval").value;
+      const wrap = document.getElementById("customIntervalWrap");
+      if (selVal === "custom") {
+        wrap.style.display = "block";
+        return Math.max(1, Math.min(365, Math.round(Number(document.getElementById("customHarvestDays").value) || 7)));
+      }
+      wrap.style.display = "none";
+      return Math.max(1, Number(selVal) || 7);
+    }
+
+    function calculatePlan(syncManualInput = true) {
+      const crop = CROPS.find(c => c.id === document.getElementById("cropSelect").value) || CROPS[0];
+      const demand = Math.max(0.1, Number(document.getElementById("annualDemand").value) || 26);
+      const interval = getSelectedIntervalDays();
+      const bufferPct = Math.max(0, Number(document.getElementById("bufferRate").value) || 0);
+      const buffer = 1 + bufferPct / 100;
+      const startDate = document.getElementById("startDate").value || getTodayISO();
+
+      document.getElementById("cropTypeBadge").textContent = crop.type === "continuous" ? t("continuousHarvest") : t("singleHarvest");
+      document.getElementById("cropMetaHint").textContent = t("cropMeta", {
+        nursery: crop.nurseryDays,
+        field: crop.fieldDays,
+        yield: formatDec2(crop.yieldKg)
+      });
+
+      const yieldPerHarvest = demand / (365 / interval);
+      let plantsPerBatch = 1, sowingInterval = interval, maxPlants = 1;
+      if (crop.type === "single") {
+        plantsPerBatch = Math.max(1, Math.ceil((yieldPerHarvest / crop.yieldKg) * buffer));
+        maxPlants = plantsPerBatch * Math.max(1, Math.ceil(crop.fieldDays / interval));
+      } else {
+        const total = Math.max(1, Math.ceil((yieldPerHarvest / (crop.yieldKg * (interval / crop.window))) * buffer));
+        plantsPerBatch = Math.max(1, Math.ceil(total / 2));
+        sowingInterval = Math.max(1, Math.floor(crop.window / 2));
+        maxPlants = plantsPerBatch * 2;
+      }
+
+      const autoExpectedKg = Number((maxPlants * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2));
+      const expectedYieldInput = document.getElementById("expectedYieldKg");
+      let expectedYieldKg = autoExpectedKg;
+
+      if (manualExpectedYield !== null && !syncManualInput) {
+        expectedYieldKg = manualExpectedYield;
+      } else {
+        expectedYieldInput.value = formatDec2(autoExpectedKg);
+        manualExpectedYield = null;
+      }
+
+      const sqm = Number((maxPlants * Math.pow(crop.spacingCm / 100, 2)).toFixed(2));
+      updateAreaButton(sqm);
+
+      document.getElementById("resultCropTitle").textContent = crop.name[currentLang];
+      document.getElementById("statPlantsPerBatch").textContent = plantsPerBatch;
+      document.getElementById("statBatchFreq").textContent = t("everyDays", { n: sowingInterval });
+      document.getElementById("statYieldPerHarvest").textContent = formatDec2(yieldPerHarvest);
+      document.getElementById("statMaxPlants").textContent = maxPlants;
+      document.getElementById("statExpectedYield").textContent = formatDec2(expectedYieldKg);
+
+      const tbody = document.getElementById("scheduleBody");
+      tbody.innerHTML = "";
+      const rows = [];
+      for (let i = 0; i < 6; i++) {
+        const offset = i * sowingInterval;
+        const sowDate = addDays(startDate, offset);
+        const plantDate = addDays(startDate, offset + crop.nurseryDays);
+        const harvestDate = addDays(startDate, offset + crop.nurseryDays + crop.fieldDays);
+        const batchKg = formatDec2(plantsPerBatch * crop.yieldKg * (1 - bufferPct / 100));
+        rows.push({ batchNo: i + 1, sowDate, plantDate, harvestDate, plants: plantsPerBatch, batchKg });
+        tbody.innerHTML += `<tr><td><strong>${t("batchPrefix")} ${i+1}</strong></td><td>${formatDateDisplay(sowDate)}</td><td>${formatDateDisplay(plantDate)}</td><td>${formatDateDisplay(harvestDate)}</td><td>${plantsPerBatch}</td></tr>`;
+      }
+
+      latestPlan = {
+        cropId: crop.id,
+        cropName: crop.name[currentLang],
+        demand,
+        sowingInterval,
+        maxPlants,
+        expectedYieldKg: Number(formatDec2(expectedYieldKg)),
+        sqm,
+        rows,
+        startDate
+      };
+      updateMeasureCompareBanner();
+    }
+
+    function escapeICSText(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\r?\n/g, " ");
+    }
+
+    function downloadICS() {
+      if (!latestPlan) return;
+      const now = new Date();
+      const dtStamp = formatDateICS(now) + "T000000Z";
+      const events = latestPlan.rows.map((row, idx) => {
+        const startStr = formatDateICS(row.sowDate);
+        const endStr = formatDateICS(addDays(latestPlan.startDate, idx * latestPlan.sowingInterval + 1));
+        return [
+          "BEGIN:VEVENT",
+          `UID:fp-${idx+1}-${startStr}@farmerplan`,
+          `DTSTAMP:${dtStamp}`,
+          `DTSTART;VALUE=DATE:${startStr}`,
+          `DTEND;VALUE=DATE:${endStr}`,
+          `SUMMARY:${escapeICSText(t("icsSummary", { crop: latestPlan.cropName, n: row.batchNo, plants: row.plants, kg: row.batchKg }))}`,
+          `DESCRIPTION:${escapeICSText(t("icsDesc", { sow: formatDateDisplay(row.sowDate), plant: formatDateDisplay(row.plantDate), harvest: formatDateDisplay(row.harvestDate), kg: row.batchKg }))}`,
+          "END:VEVENT"
+        ].join("\r\n");
+      });
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FarmerPlan//EN", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `farmerplan-${latestPlan.cropId}-${formatDateICS(now)}.ics`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(t("icsDownloaded"));
+    }
+
+    function addCurrentToSaved() {
+      if (!latestPlan) return;
+      savedPlans.push({ ...latestPlan, id: String(Date.now()) });
+      localStorage.setItem("fp_saved", JSON.stringify(savedPlans));
+      renderSaved();
+      showToast(t("savedToast"));
+    }
+
+    function removeSaved(id) {
+      savedPlans = savedPlans.filter(x => x.id !== id);
+      localStorage.setItem("fp_saved", JSON.stringify(savedPlans));
+      renderSaved();
+    }
+
+    function clearAllSavedPlans() {
+      savedPlans = [];
+      localStorage.removeItem("fp_saved");
+      renderSaved();
+    }
+
+    function renderSaved() {
+      const box = document.getElementById("savedListContainer");
+      const sum = document.getElementById("totalGardenSummary");
+      if (!savedPlans.length) {
+        box.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">${t("noSaved")}</div>`;
+        sum.innerHTML = "";
+        return;
+      }
+      let totalPlants = 0, totalSqm = 0, totalKg = 0;
+      box.innerHTML = savedPlans.map(p => {
+        const cropObj = CROPS.find(c => c.id === p.cropId);
+        const displayCropName = cropObj ? cropObj.name[currentLang] : p.cropName;
+        const pKg = Number(p.expectedYieldKg || 0);
+        totalPlants += p.maxPlants;
+        totalSqm += p.sqm;
+        totalKg += pKg;
+        return `<div class="saved-item"><div><strong>${displayCropName}</strong><div style="font-size:0.75rem; color:var(--muted);">${p.maxPlants} ${t("unitPlants")} • ${formatDec2(pKg)} ${t("unitKg")} • ${formatAreas(p.sqm).inline}</div></div><button class="btn-danger-soft" onclick="removeSaved('${p.id}')">${t("delBtn")}</button></div>`;
+      }).join("");
+      sum.innerHTML = `<div class="total-box">${t("totalSummary", { plants: totalPlants, kg: formatDec2(totalKg), area: formatAreas(totalSqm).inline })}</div>`;
+    }
+
+    /* Hybrid Area Measurement Logic */
+    function toggleHybridPanel() {
+      hybridPanelOpen = !hybridPanelOpen;
+      document.getElementById("hybridPanel").style.display = hybridPanelOpen ? "block" : "none";
+      document.getElementById("btnToggleMapPanel").classList.toggle("active", hybridPanelOpen);
+    }
+
+    function setMeasureMode(mode) {
+      measureMode = mode;
+      document.getElementById("modeManualBtn").classList.toggle("active", mode === "manual");
+      document.getElementById("modeGpsBtn").classList.toggle("active", mode === "gps");
+      document.getElementById("manualMeasureFields").style.display = mode === "manual" ? "block" : "none";
+      document.getElementById("gpsMeasureFields").style.display = mode === "gps" ? "block" : "none";
+      previewManualArea();
+    }
+
+    function computePolygonSqm(pts) {
+      if (!pts || pts.length < 3) return 0;
+      const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length;
+      const rad = Math.PI / 180;
+      const mPerLat = 111132.92;
+      const mPerLng = 111412.84 * Math.cos(lat0 * rad);
+      const xy = pts.map(p => ({ x: (p.lng - pts[0].lng) * mPerLng, y: (p.lat - pts[0].lat) * mPerLat }));
+      let area2 = 0;
+      for (let i = 0; i < xy.length; i++) {
+        const j = (i + 1) % xy.length;
+        area2 += xy[i].x * xy[j].y - xy[j].x * xy[i].y;
+      }
+      return Math.abs(area2) / 2;
+    }
+
+    function getCurrentMeasuredSqm() {
+      if (measureMode === "gps") return computePolygonSqm(gpsPoints);
+      const w = Math.max(0, Number(document.getElementById("rectWidthM").value) || 0);
+      const l = Math.max(0, Number(document.getElementById("rectLengthM").value) || 0);
+      return w * l;
+    }
+
+    function previewManualArea() {
+      const sqm = getCurrentMeasuredSqm();
+      document.getElementById("measurePreviewBox").textContent = t("measurePreview", { area: formatAreas(sqm).inline });
+      if (measureMode === "gps") {
+        document.getElementById("gpsStatusText").textContent = gpsPoints.length >= 3
+          ? t("gpsPointsCount", { n: gpsPoints.length })
+          : t("gpsNeedMore");
+        document.getElementById("gpsPointsList").textContent = gpsPoints.length
+          ? gpsPoints.map((p, i) => `#${i + 1} (${p.lat.toFixed(5)}, ${p.lng.toFixed(5)})`).join(" • ")
+          : t("gpsStatusInit");
+      }
+    }
+
+    function addGpsPoint() {
+      if (!navigator.geolocation) {
+        showToast(t("gpsNotSupported"));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsPoints.push({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+          previewManualArea();
+        },
+        () => showToast(t("gpsDenied")),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function undoGpsPoint() {
+      gpsPoints.pop();
+      previewManualArea();
+    }
+
+    function clearGpsPoints() {
+      gpsPoints = [];
+      previewManualArea();
+    }
+
+    function saveMeasurement() {
+      const sqm = Number(getCurrentMeasuredSqm().toFixed(2));
+      const name = document.getElementById("measurePlotName").value.trim() || t("measureNamePh");
+      const item = {
+        id: String(Date.now()),
+        name,
+        mode: measureMode,
+        sqm,
+        pointsCount: measureMode === "gps" ? gpsPoints.length : 0,
+        dateISO: getTodayISO()
+      };
+      savedMeasurements.unshift(item);
+      localStorage.setItem("fp_measurements", JSON.stringify(savedMeasurements));
+      syncMeasureSelect(item.id);
+      renderMeasurements();
+      updateMeasureCompareBanner();
+      showToast(t("measureSavedToast"));
+    }
+
+    function removeMeasurement(id) {
+      savedMeasurements = savedMeasurements.filter(m => m.id !== id);
+      localStorage.setItem("fp_measurements", JSON.stringify(savedMeasurements));
+      syncMeasureSelect();
+      renderMeasurements();
+      updateMeasureCompareBanner();
+    }
+
+    function syncMeasureSelect(selectedId) {
+      const sel = document.getElementById("measurePlotSelect");
+      const prev = selectedId || sel.value;
+      sel.innerHTML = `<option value="">${t("measureSelectPlaceholder")}</option>`;
+      savedMeasurements.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `${m.name} (${formatDec2(m.sqm / SQM_PER_RAI)} ${t("raiUnit")})`;
+        sel.appendChild(opt);
+      });
+      if (prev) sel.value = prev;
+    }
+
+    function updateMeasureCompareBanner() {
+      const banner = document.getElementById("measureCompareBanner");
+      if (!latestPlan) {
+        banner.textContent = t("compareNone");
+        return;
+      }
+      const selId = document.getElementById("measurePlotSelect").value;
+      const chosen = savedMeasurements.find(m => m.id === selId);
+      const measuredSqm = chosen ? chosen.sqm : (savedMeasurements[0] ? savedMeasurements[0].sqm : 0);
+      const reqRai = latestPlan.sqm / SQM_PER_RAI;
+      const haveRai = measuredSqm / SQM_PER_RAI;
+      const diff = haveRai - reqRai;
+      if (diff >= 0) {
+        banner.textContent = t("compareEnough", {
+          crop: latestPlan.cropName,
+          req: formatDec2(reqRai),
+          diff: formatDec2(diff)
+        });
+      } else {
+        banner.textContent = t("compareShort", {
+          crop: latestPlan.cropName,
+          req: formatDec2(reqRai),
+          diff: formatDec2(Math.abs(diff))
+        });
+      }
+    }
+
+    function applyMeasurementToPlan(sqm) {
+      const crop = CROPS.find(c => c.id === document.getElementById("cropSelect").value) || CROPS[0];
+      const spacingSqm = Math.pow(crop.spacingCm / 100, 2);
+      const maxPlants = Math.max(1, Math.floor(sqm / spacingSqm));
+      const bufferPct = Math.max(0, Number(document.getElementById("bufferRate").value) || 0);
+      const estYield = Number((maxPlants * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2));
+      document.getElementById("annualDemand").value = formatDec2(estYield);
+      manualExpectedYield = estYield;
+      calculatePlan(false);
+      switchTab("plots");
+      showToast(t("appliedToPlanToast", { rai: formatDec2(sqm / SQM_PER_RAI) }));
+    }
+
+    function exportMeasurementsJson() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), measurements: savedMeasurements }, null, 2);
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `farmerplan-areas-${getTodayISO()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(t("exportedJsonToast"));
+    }
+
+    function renderMeasurements() {
+      const box = document.getElementById("savedMeasurementsList");
+      if (!savedMeasurements.length) {
+        box.innerHTML = `<div class="saved-measure-empty"><div class="empty-badge-icon">📐</div><div>${t("savedMeasureEmpty")}</div></div>`;
+        return;
+      }
+      box.innerHTML = savedMeasurements.map(m => {
+        const a = formatAreas(m.sqm);
+        return `
+          <div class="saved-measure-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.95rem;">${m.name}</strong>
+                <div style="font-size:0.78rem; color:var(--primary); font-weight:700; margin-top:2px;">${a.inline}</div>
+                <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">${m.mode === "gps" ? "GPS (" + m.pointsCount + ")" : "W×L"} • ${m.dateISO}</div>
+              </div>
+              <button class="btn-danger-soft" onclick="removeMeasurement('${m.id}')">${t("delBtn")}</button>
+            </div>
+            <div class="measure-actions-row">
+              <button class="btn-outline" onclick="applyMeasurementToPlan(${m.sqm})">${t("applyToPlanBtn")}</button>
+              <button class="btn-outline" onclick="window.print()">${t("btnPrintMeasure")}</button>
+              <button class="btn-outline" onclick="exportMeasurementsJson()">${t("btnExportJson")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Separate Feedback Logic */
+    function setFeedbackSort(mode) {
+      feedbackSort = mode;
+      document.getElementById("sortRecentBtn").classList.toggle("active", mode === "recent");
+      document.getElementById("sortPopularBtn").classList.toggle("active", mode === "popular");
+      renderFeedback();
+    }
+
+    function submitFeedback() {
+      if (document.getElementById("hpFeedback").value.trim() !== "") {
+        showToast(t("botBlocked"));
+        return;
+      }
+      const msg = document.getElementById("fbMessage").value.trim();
+      if (!msg) {
+        showToast(t("fbNeedMsg"));
+        return;
+      }
+      const rawUser = localStorage.getItem("fp_user");
+      const user = rawUser ? JSON.parse(rawUser) : null;
+      const author = document.getElementById("fbAuthor").value.trim() || (user ? user.name : t("guest"));
+      const category = document.getElementById("fbCategory").value;
+      const item = {
+        id: "fb_" + Date.now(),
+        author,
+        category,
+        message: msg,
+        likes: 0,
+        createdAt: Date.now(),
+        dateISO: getTodayISO()
+      };
+      feedbackItems.unshift(item);
+      localStorage.setItem("fp_feedback", JSON.stringify(feedbackItems));
+      document.getElementById("fbMessage").value = "";
+      renderFeedback();
+      showToast(t("fbSubmittedToast"));
+    }
+
+    function toggleFeedbackLike(id) {
+      const idx = feedbackItems.findIndex(f => f.id === id);
+      if (idx === -1) return;
+      const alreadyLiked = likedFeedbackIds.includes(id);
+      if (alreadyLiked) {
+        likedFeedbackIds = likedFeedbackIds.filter(x => x !== id);
+        feedbackItems[idx].likes = Math.max(0, (feedbackItems[idx].likes || 0) - 1);
+      } else {
+        likedFeedbackIds.push(id);
+        feedbackItems[idx].likes = (feedbackItems[idx].likes || 0) + 1;
+      }
+      localStorage.setItem("fp_feedback", JSON.stringify(feedbackItems));
+      localStorage.setItem("fp_feedback_likes", JSON.stringify(likedFeedbackIds));
+      renderFeedback();
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        feature: "fbCatFeature",
+        crop: "fbCatCrop",
+        shop: "fbCatShop",
+        ui: "fbCatUi"
+      };
+      return t(map[cat] || "fbCatFeature");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderFeedback() {
+      const totalLikes = feedbackItems.reduce((sum, item) => sum + (Number(item.likes) || 0), 0);
+      document.getElementById("fbTotalCount").textContent = String(feedbackItems.length);
+      document.getElementById("fbLikesCount").textContent = String(totalLikes);
+
+      const listEl = document.getElementById("feedbackList");
+      if (!feedbackItems.length) {
+        listEl.innerHTML = `<div class="saved-measure-empty"><div class="empty-badge-icon">💬</div><div>${t("fbEmpty")}</div></div>`;
+        return;
+      }
+
+      const sorted = [...feedbackItems].sort((a, b) => {
+        if (feedbackSort === "popular") {
+          return (b.likes || 0) - (a.likes || 0) || b.createdAt - a.createdAt;
+        }
+        return b.createdAt - a.createdAt;
+      });
+
+      listEl.innerHTML = sorted.map(item => {
+        const liked = likedFeedbackIds.includes(item.id);
+        const initial = escapeHtml((item.author || "F").trim().charAt(0).toUpperCase());
+        return `
+          <div class="feedback-card">
+            <div class="feedback-header">
+              <div class="feedback-author-wrap">
+                <div class="feedback-avatar">${initial}</div>
+                <div>
+                  <strong style="font-size:0.88rem;">${escapeHtml(item.author)}</strong>
+                  <div style="font-size:0.72rem; color:var(--muted);">${item.dateISO}</div>
+                </div>
+              </div>
+              <span class="badge-chip">${escapeHtml(getCategoryLabel(item.category))}</span>
+            </div>
+            <div class="feedback-text">${escapeHtml(item.message)}</div>
+            <div class="feedback-footer">
+              <button type="button" class="like-heart-btn ${liked ? "liked" : ""}" onclick="toggleFeedbackLike('${item.id}')">
+                <span>${liked ? "❤️" : "🤍"}</span>
+                <span>${Number(item.likes || 0)}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProducts() {
+      const list = shopCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.catKey === shopCategory);
+      document.getElementById("productGrid").innerHTML = list.map(p => `
+        <div class="product-card">
+          <div>
+            <div class="product-img">${p.icon}</div>
+            <div class="product-cat">${p.cat[currentLang]}</div>
+            <div class="product-name">${p.name[currentLang]}</div>
+            <div class="product-meta">${p.seller[currentLang]} • ${p.province[currentLang]}</div>
+            <div class="product-price">${p.price[currentLang]}</div>
+          </div>
+          <a class="btn-outline" href="${p.contactUrl}" target="_blank" rel="noopener noreferrer">${t("orderBtn")}</a>
+        </div>
+      `).join("");
+    }
+
+    function registerOrLogin() {
+      if (document.getElementById("hpWebsite").value.trim() !== "") {
+        showToast(t("botBlocked"));
+        return;
+      }
+      const name = document.getElementById("authName").value.trim() || "FarmerPlan Member";
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) { showToast(t("needEmail")); return; }
+      localStorage.setItem("fp_user", JSON.stringify({ name, email }));
+      updateAuthUI();
+      showToast(t("loginSuccess"));
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("fp_user");
+      updateAuthUI();
+      showToast(t("logoutSuccess"));
+    }
+
+    function updateAuthUI() {
+      const raw = localStorage.getItem("fp_user");
+      const user = raw ? JSON.parse(raw) : null;
+      document.getElementById("authLoggedOutBox").style.display = user ? "none" : "block";
+      document.getElementById("authLoggedInBox").style.display = user ? "block" : "none";
+      document.getElementById("userGreetingName").textContent = user ? user.name : t("guest");
+      if (user) {
+        document.getElementById("profileName").textContent = user.name;
+        document.getElementById("profileEmail").textContent = user.email;
+      }
+    }
+
+    // Init
+    document.getElementById("startDate").value = getTodayISO();
+    try { savedPlans = JSON.parse(localStorage.getItem("fp_saved") || "[]"); } catch(e) {}
+    try { savedMeasurements = JSON.parse(localStorage.getItem("fp_measurements") || "[]"); } catch(e) {}
+    try { feedbackItems = JSON.parse(localStorage.getItem("fp_feedback") || "[]"); } catch(e) {}
+    try { likedFeedbackIds = JSON.parse(localStorage.getItem("fp_feedback_likes") || "[]"); } catch(e) {}
+    applyLanguageUI();
+    populateCropOptions("cabbage");
+    calculatePlan(true);
+    renderSaved();
+    renderProducts();
+    updateAuthUI();
+    syncMeasureSelect();
+    renderMeasurements();
+    updateMeasureCompareBanner();
+    previewManualArea();
+    renderFeedback();
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    initVisitorCounter();
+
+    ["cropSelect", "annualDemand", "harvestInterval", "customHarvestDays", "bufferRate", "startDate"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => calculatePlan(true));
+      document.getElementById(id).addEventListener("input", () => calculatePlan(true));
+    });
+
+    document.getElementById("expectedYieldKg").addEventListener("input", (e) => {
+      manualExpectedYield = Math.max(0, Number(e.target.value) || 0);
+      calculatePlan(false);
+    });
+  </script>
+<!-- v1.2 - Force TH/EN base & clear stuck Chinese googtrans cookie -->
+<script>
+  function fpClearTranslateCookies() {
+    var domains = [
+      '',
+      location.hostname,
+      '.' + location.hostname,
+      'farmerplan.github.io',
+      '.github.io'
+    ];
+    var paths = ['/', ''];
+    for (var i = 0; i < domains.length; i++) {
+      for (var j = 0; j < paths.length; j++) {
+        var d = domains[i] ? '; domain=' + domains[i] : '';
+        var p = paths[j] ? '; path=' + paths[j] : '';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT' + p + d;
+      }
+    }
+  }
+
+  function fpSetBaseLanguage(lang, reloadIfNeeded) {
+    var base = (lang === 'en') ? 'en' : 'th';
+    try { localStorage.setItem('fp_base_lang', base); } catch (_) {}
+    document.documentElement.setAttribute('lang', base);
+
+    var hadCookie = document.cookie.indexOf('googtrans=') !== -1;
+    fpClearTranslateCookies();
+
+    var combo = document.querySelector('.goog-te-combo');
+    if (combo && combo.value) {
+      combo.value = '';
+      combo.dispatchEvent(new Event('change'));
+    }
+
+    if (reloadIfNeeded && (hadCookie || (combo && combo.value))) {
+      location.reload();
+    }
+  }
+
+  // รันทันทีก่อนโหลด widget เพื่อกันการเด้งเป็นภาษาจีนจากคุกกี้เก่า
+  (function () {
+    var saved = 'th';
+    try { saved = localStorage.getItem('fp_base_lang') || 'th'; } catch (_) {}
+    if (saved !== 'th' && saved !== 'en') saved = 'th';
+
+    // ถ้ามีคุกกี้ googtrans ชี้ไปที่ภาษาจีน ให้ล้างก่อนเริ่ม
+    if (/(?:^|;\s*)googtrans=[^;]*zh/i.test(document.cookie)) {
+      fpClearTranslateCookies();
+    }
+    document.documentElement.setAttribute('lang', saved);
+  })();
+  function googleTranslateElementInit() {
+    var saved = 'th';
+    try { saved = localStorage.getItem('fp_base_lang') || 'th'; } catch (_) {}
+    new google.translate.TranslateElement(
+      {
+        pageLanguage: (saved === 'en') ? 'en' : 'th',
+        includedLanguages: 'th,en,zh-TW,vi,id,ms,lo,km,my,tl',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      },
+      'google_translate_element'
+    );
+  }
+</script>
+  <!-- แผงและสคริปต์ v1.3.5 + v1.3.6 -->
+
+  <script>
+    function googleTranslateElementInit() {
+      // โค้ด init เดิมของคุณ (ถ้ามี)
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <!-- v1.3.5 START: Soil Panel & Complete Logic -->
+<section id="fp-soil-panel" style="display:none;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:12px 0;background:#ffffff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <strong id="fp-soil-title">เครื่องมือตรวจดิน</strong>
+    <button type="button" id="fp-soil-close" onclick="fpToggleSoilPanel(null)">ปิด</button>
+  </div>
+
+  <div id="fp-mode-ph" style="display:none;">
+    <label>ค่า pH ที่วัดได้: <input type="number" id="fp-ph-value" step="0.1" min="3.0" max="9.5" value="5.2" style="width:90px;"></label>
+    <label style="margin-left:10px;">เนื้อดิน:
+      <select id="fp-soil-texture">
+        <option value="sand">ดินทราย</option>
+        <option value="loam" selected>ดินร่วน</option>
+        <option value="clay">ดินเหนียว</option>
+      </select>
+    </label>
+    <label style="margin-left:10px;">พื้นที่แปลง (ไร่): <input type="number" id="fp-ph-rai" step="0.1" min="0.1" value="1" style="width:80px;"></label>
+    <div style="margin-top:10px;"><button type="button" id="fp-btn-calc-ph" onclick="fpCalcPH()">คำนวณการปรับ pH</button></div>
+    <div id="fp-ph-result" style="margin-top:10px;"></div>
+  </div>
+
+  <div id="fp-mode-npk" style="display:none;">
+    <label>พืช:
+      <select id="fp-crop-type">
+        <option value="cabbage" selected>กะหล่ำปลี</option>
+        <option value="chili">พริก</option>
+        <option value="corn">ข้าวโพด</option>
+      </select>
+    </label>
+    <label style="margin-left:10px;">พื้นที่แปลง (ไร่): <input type="number" id="fp-npk-rai" step="0.1" min="0.1" value="1" style="width:80px;"></label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+      <label>N (%): <input type="number" id="fp-n-pct" step="0.01" min="0" max="5" value="0.08" style="width:75px;"></label>
+      <label>P (ppm): <input type="number" id="fp-p-ppm" step="1" min="0" max="200" value="12" style="width:75px;"></label>
+      <label>K (ppm): <input type="number" id="fp-k-ppm" step="1" min="0" max="500" value="65" style="width:75px;"></label>
+    </div>
+    <div style="margin-top:10px;"><button type="button" id="fp-btn-calc-npk" onclick="fpCalcNPK()">คำนวณปุ๋ย ก.ก./ไร่</button></div>
+    <div id="fp-npk-result" style="margin-top:10px;"></div>
+  </div>
+
+  <p id="fp-soil-note" style="margin:12px 0 0;font-size:12px;color:#64748b;">
+    หมายเหตุ: เป็นการประเมินเบื้องต้นสำหรับผู้ใช้งาน ควรอิงผลชุดตรวจ/แล็บจริงและทดสอบในแปลงย่อยก่อนใช้ปริมาณมาก
+  </p>
+</section>
+
+<script>
+  window.FP_SOIL_I18N = {
+    th: {
+      btnPh: '1. ตรวจค่า pH ดิน (ก.ก./ไร่)',
+      btnNpk: '2. ตรวจธาตุ N-P-K (ก.ก./ไร่)',
+      close: 'ปิด',
+      titlePh: '1. วิเคราะห์ค่า pH ดินและการปรับสภาพ',
+      titleNpk: '2. วิเคราะห์ธาตุ N-P-K และคำนวณปุ๋ย',
+      phLabel: 'ค่า pH ที่วัดได้:',
+      textureLabel: 'เนื้อดิน:',
+      sand: 'ดินทราย',
+      loam: 'ดินร่วน',
+      clay: 'ดินเหนียว',
+      raiLabel: 'พื้นที่แปลง (ไร่):',
+      calcPh: 'คำนวณการปรับ pH',
+      cropLabel: 'พืช:',
+      cabbage: 'กะหล่ำปลี',
+      chili: 'พริก',
+      corn: 'ข้าวโพด',
+      calcNpk: 'คำนวณปุ๋ย ก.ก./ไร่',
+      note: 'หมายเหตุ: เป็นการประเมินเบื้องต้นสำหรับผู้ใช้งาน ควรอิงผลชุดตรวจ/แล็บจริงและทดสอบในแปลงย่อยก่อนใช้ปริมาณมาก',
+      statusLabel: 'สถานะ:',
+      matLabel: 'วัสดุแนะนำ:',
+      rateLabel: 'อัตราแนะนำ:',
+      perRai: 'ก.ก./ไร่',
+      kgUnit: 'ก.ก.',
+      plotTotal: 'แปลง',
+      raiUnit: 'ไร่',
+      acidStrong: 'กรดจัดมาก',
+      acid: 'กรด',
+      neutral: 'กลาง (เหมาะสม)',
+      alkaline: 'เบส / ด่าง',
+      matNeutral: 'ไม่ต้องปรับ pH (เติมปุ๋ยอินทรีย์ตามปกติ)',
+      matAcid: 'โดโลไมท์ หรือปูนมาร์ล',
+      matAlk: 'ปุ๋ยหมัก/อินทรียวัตถุ หรือกำมะถันผง (ประเมินเพิ่มตามแปลง)',
+      levelLabel: 'ระดับดินโดยประมาณ:',
+      low: 'ต่ำ',
+      med: 'กลาง',
+      high: 'สูง',
+      perRaiMix: 'แม่ปุ๋ย/ไร่:',
+      urea: 'ยูเรีย (46-0-0)',
+      dap: 'แดป (18-46-0)',
+      mop: 'โพแทสเซียม (0-0-60)',
+      totalPlot: 'รวมทั้งแปลง'
+    },
+    en: {
+      btnPh: '1. Soil pH Check (kg/rai)',
+      btnNpk: '2. N-P-K Check (kg/rai)',
+      close: 'Close',
+      titlePh: '1. Soil pH Analysis & Amendment',
+      titleNpk: '2. N-P-K Analysis & Fertilizer Plan',
+      phLabel: 'Measured pH:',
+      textureLabel: 'Soil texture:',
+      sand: 'Sandy',
+      loam: 'Loam',
+      clay: 'Clay',
+      raiLabel: 'Area (rai):',
+      calcPh: 'Calculate pH Amendment',
+      cropLabel: 'Crop:',
+      cabbage: 'Cabbage',
+      chili: 'Chili',
+      corn: 'Corn',
+      calcNpk: 'Calculate N-P-K (kg/rai)',
+      note: 'Note: Preliminary estimate for visitors. Verify with a test kit or lab and trial on a small patch first.',
+      statusLabel: 'Status:',
+      matLabel: 'Suggested amendment:',
+      rateLabel: 'Suggested rate:',
+      perRai: 'kg/rai',
+      kgUnit: 'kg',
+      plotTotal: 'Plot',
+      raiUnit: 'rai',
+      acidStrong: 'Strongly acidic',
+      acid: 'Acidic',
+      neutral: 'Neutral (Optimal)',
+      alkaline: 'Alkaline',
+      matNeutral: 'No pH adjustment needed (keep normal organic matter)',
+      matAcid: 'Dolomite or marl lime',
+      matAlk: 'Compost/organic matter or elemental sulfur (verify in field)',
+      levelLabel: 'Estimated soil levels:',
+      low: 'Low',
+      med: 'Medium',
+      high: 'High',
+      perRaiMix: 'Straight fertilizers/rai:',
+      urea: 'Urea (46-0-0)',
+      dap: 'DAP (18-46-0)',
+      mop: 'MOP (0-0-60)',
+      totalPlot: 'Plot total'
+    }
+  };
+
+  function fpGetSoilLang() {
+    var lang = 'th';
+    try { lang = localStorage.getItem('fp_base_lang') || document.documentElement.lang || 'th'; } catch (_) {}
+    return (String(lang).toLowerCase().indexOf('en') === 0) ? 'en' : 'th';
+  }
+
+  function fpApplySoilLang(lang) {
+    var code = (lang === 'en') ? 'en' : 'th';
+    var t = window.FP_SOIL_I18N[code];
+    var setText = function (id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText('fp-btn-ph', t.btnPh);
+    setText('fp-btn-npk', t.btnNpk);
+    setText('fp-soil-close', t.close);
+    setText('fp-soil-note', t.note);
+    setText('fp-btn-calc-ph', t.calcPh);
+    setText('fp-btn-calc-npk', t.calcNpk);
+
+    var phBox = document.getElementById('fp-mode-ph');
+    var npkBox = document.getElementById('fp-mode-npk');
+    setText('fp-soil-title', (npkBox && npkBox.style.display !== 'none') ? t.titleNpk : t.titlePh);
+
+    var tex = document.getElementById('fp-soil-texture');
+    if (tex && tex.options.length === 3) {
+      tex.options[0].text = t.sand;
+      tex.options[1].text = t.loam;
+      tex.options[2].text = t.clay;
+    }
+    var crop = document.getElementById('fp-crop-type');
+    if (crop && crop.options.length === 3) {
+      crop.options[0].text = t.cabbage;
+      crop.options[1].text = t.chili;
+      crop.options[2].text = t.corn;
+    }
+
+    if (phBox) {
+      var pLabels = phBox.querySelectorAll('label');
+      if (pLabels[0] && pLabels[0].firstChild) pLabels[0].firstChild.nodeValue = t.phLabel + ' ';
+      if (pLabels[1] && pLabels[1].firstChild) pLabels[1].firstChild.nodeValue = t.textureLabel + ' ';
+      if (pLabels[2] && pLabels[2].firstChild) pLabels[2].firstChild.nodeValue = t.raiLabel + ' ';
+    }
+    if (npkBox) {
+      var nLabels = npkBox.querySelectorAll('label');
+      if (nLabels[0] && nLabels[0].firstChild) nLabels[0].firstChild.nodeValue = t.cropLabel + ' ';
+      if (nLabels[1] && nLabels[1].firstChild) nLabels[1].firstChild.nodeValue = t.raiLabel + ' ';
+    }
+
+    var phOut = document.getElementById('fp-ph-result');
+    if (phOut && phOut.innerHTML.trim()) fpCalcPH();
+    var npkOut = document.getElementById('fp-npk-result');
+    if (npkOut && npkOut.innerHTML.trim()) fpCalcNPK();
+  }
+
+  function fpToggleSoilPanel(mode) {
+    var panel = document.getElementById('fp-soil-panel');
+    var phBox = document.getElementById('fp-mode-ph');
+    var npkBox = document.getElementById('fp-mode-npk');
+    if (!panel) return;
+
+    var isSameOpen = panel.style.display !== 'none' &&
+      ((mode === 'ph' && phBox.style.display !== 'none') ||
+       (mode === 'npk' && npkBox.style.display !== 'none'));
+
+    if (!mode || isSameOpen) {
+      panel.style.display = 'none';
+      return;
+    }
+
+    panel.style.display = 'block';
+    phBox.style.display = (mode === 'ph') ? 'block' : 'none';
+    npkBox.style.display = (mode === 'npk') ? 'block' : 'none';
+    fpApplySoilLang(fpGetSoilLang());
+    /* fordrop down */
+    panel.style.display = 'block';
+phBox.style.display = (mode === 'ph') ? 'block' : 'none';
+npkBox.style.display = (mode === 'npk') ? 'block' : 'none';
+fpApplySoilLang(fpGetSoilLang());
+panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function fpCalcPH() {
+    var phEl = document.getElementById('fp-ph-value');
+    var texEl = document.getElementById('fp-soil-texture');
+    var raiEl = document.getElementById('fp-ph-rai');
+    var out = document.getElementById('fp-ph-result');
+    if (!phEl || !texEl || !raiEl || !out) return;
+
+    var ph = parseFloat(phEl.value);
+    var texture = texEl.value;
+    var rai = Math.max(0.1, parseFloat(raiEl.value) || 1);
+    if (isNaN(ph)) return;
+
+    var t = window.FP_SOIL_I18N[fpGetSoilLang()];
+    var baseByTexture = { sand: 150, loam: 300, clay: 500 };
+    var status = t.neutral;
+    var material = t.matNeutral;
+    var ratePerRai = 0;
+
+    if (ph < 5.5) {
+      status = (ph < 4.8) ? t.acidStrong : t.acid;
+      var severity = Math.min(1.4, Math.max(0.6, (6.0 - ph) / 1.2));
+      ratePerRai = Math.round((baseByTexture[texture] || 300) * severity);
+      material = t.matAcid;
+    } else if (ph > 7.5) {
+      status = t.alkaline;
+      ratePerRai = (texture === 'clay') ? 600 : 400;
+      material = t.matAlk;
+    }
+
+    var totalKg = Math.round(ratePerRai * rai);
+    out.innerHTML =
+      '<div><strong>' + t.statusLabel + '</strong> ' + status + ' (pH ' + ph.toFixed(1) + ')</div>' +
+      '<div><strong>' + t.matLabel + '</strong> ' + material + '</div>' +
+      '<div><strong>' + t.rateLabel + '</strong> ' + ratePerRai + ' ' + t.perRai +
+      ' (' + t.plotTotal + ' ' + rai + ' ' + t.raiUnit + ' = <strong>' + totalKg + ' ' + t.kgUnit + '</strong>)</div>';
+  }
+
+  function fpCalcNPK() {
+    var cropEl = document.getElementById('fp-crop-type');
+    var raiEl = document.getElementById('fp-npk-rai');
+    var nEl = document.getElementById('fp-n-pct');
+    var pEl = document.getElementById('fp-p-ppm');
+    var kEl = document.getElementById('fp-k-ppm');
+    var out = document.getElementById('fp-npk-result');
+    if (!cropEl || !raiEl || !nEl || !pEl || !kEl || !out) return;
+
+    var crop = cropEl.value;
+    var rai = Math.max(0.1, parseFloat(raiEl.value) || 1);
+    var nPct = parseFloat(nEl.value) || 0;
+    var pPpm = parseFloat(pEl.value) || 0;
+    var kPpm = parseFloat(kEl.value) || 0;
+
+    var t = window.FP_SOIL_I18N[fpGetSoilLang()];
+    var reqMap = {
+      cabbage: { n: 15, p: 10, k: 10 },
+      chili:   { n: 18, p: 12, k: 16 },
+      corn:    { n: 20, p: 10, k: 10 }
+    };
+    var req = reqMap[crop] || reqMap.cabbage;
+
+    var nFactor = (nPct < 0.1) ? 1.2 : (nPct <= 0.2 ? 1.0 : 0.5);
+    var pFactor = (pPpm < 15) ? 1.2 : (pPpm <= 30 ? 1.0 : 0.5);
+    var kFactor = (kPpm < 80) ? 1.2 : (kPpm <= 150 ? 1.0 : 0.5);
+
+    var lvl = function (f) { return f > 1 ? t.low : (f < 1 ? t.high : t.med); };
+
+    var ureaPerRai = Math.round((req.n * nFactor) / 0.46);
+    var dapPerRai  = Math.round((req.p * pFactor) / 0.46);
+    var mopPerRai  = Math.round((req.k * kFactor) / 0.60);
+
+    out.innerHTML =
+      '<div><strong>' + t.levelLabel + '</strong> N ' + lvl(nFactor) +
+      ' | P ' + lvl(pFactor) +
+      ' | K ' + lvl(kFactor) + '</div>' +
+      '<div><strong>' + t.perRaiMix + '</strong> ' +
+      t.urea + ' ~' + ureaPerRai + ' ' + t.kgUnit + ', ' +
+      t.dap + ' ~' + dapPerRai + ' ' + t.kgUnit + ', ' +
+      t.mop + ' ~' + mopPerRai + ' ' + t.kgUnit + '</div>' +
+      '<div><strong>' + t.totalPlot + ' (' + rai + ' ' + t.raiUnit + '):</strong> ' +
+      t.urea + ' ~' + Math.round(ureaPerRai * rai) + ' ' + t.kgUnit + ' | ' +
+      t.dap + ' ~' + Math.round(dapPerRai * rai) + ' ' + t.kgUnit + ' | ' +
+      t.mop + ' ~' + Math.round(mopPerRai * rai) + ' ' + t.kgUnit + '</div>';
+  }
+
+  (function () {
+    if (typeof window.fpSetBaseLanguage === 'function' && !window.__fpSoilWrapped) {
+      var origSetBase = window.fpSetBaseLanguage;
+      window.fpSetBaseLanguage = function (lang, reloadIfNeeded) {
+        fpApplySoilLang(lang);
+        return origSetBase(lang, reloadIfNeeded);
+      };
+      window.__fpSoilWrapped = true;
+    }
+    fpApplySoilLang(fpGetSoilLang());
+  })();
+</script>
+<!-- v1.3.5 END: Soil Panel & Complete Logic -->
+<!-- v1.3.6 START: Guaranteed TH/EN Sync for v1.3.5 -->
+<script>
+  (function () {
+    function fpSyncSoilSafe(lang) {
+      var target = (String(lang || '').toLowerCase().indexOf('en') === 0) ? 'en' : 'th';
+      try { localStorage.setItem('fp_base_lang', target); } catch (_) {}
+      document.documentElement.setAttribute('lang', target);
+      if (typeof window.fpApplySoilLang === 'function') {
+        window.fpApplySoilLang(target);
+      }
+    }
+
+    function fpBindLangButtons() {
+      var candidates = document.querySelectorAll('button, a, [role="button"]');
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (el.closest && el.closest('#fp-soil-panel, #fp-soil-toolbar')) continue;
+        if (el.dataset && el.dataset.fpSoilBound === '1') continue;
+
+        var txt = (el.textContent || '').trim().toUpperCase();
+        var idOrAttr = ((el.id || '') + ' ' + (el.getAttribute('data-lang') || '') + ' ' + (el.getAttribute('onclick') || '')).toLowerCase();
+
+        var lang = null;
+        if (txt === 'EN' || txt === 'ENGLISH' || /\b(setlang\(['"]?en|lang=['"]?en|btn-en|lang-en)\b/.test(idOrAttr)) {
+          lang = 'en';
+        } else if (txt === 'TH' || txt === 'ไทย' || txt === 'THAI' || /\b(setlang\(['"]?th|lang=['"]?th|btn-th|lang-th)\b/.test(idOrAttr)) {
+          lang = 'th';
+        }
+
+        if (lang) {
+          el.dataset.fpSoilBound = '1';
+          el.addEventListener('click', (function (chosenLang) {
+            return function () {
+              setTimeout(function () { fpSyncSoilSafe(chosenLang); }, 0);
+              setTimeout(function () { fpSyncSoilSafe(chosenLang); }, 120);
+            };
+          })(lang), false);
+        }
+      }
+    }
+
+    // ดักการเปลี่ยน <html lang="..."> เผื่อโค้ดเดิมสลับภาษาผ่าน attribute
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === 'lang') {
+            var cur = document.documentElement.getAttribute('lang');
+            if (typeof window.fpApplySoilLang === 'function') {
+              window.fpApplySoilLang(cur);
+            }
+          }
+        }
+      });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fpBindLangButtons);
+    } else {
+      fpBindLangButtons();
+    }
+  })();
+</script>
+<!-- v1.3.6 END: Guaranteed TH/EN Sync for v1.3.5 -->
+</body>
+</html>
