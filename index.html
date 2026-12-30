@@ -3491,6 +3491,7 @@ panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       document.documentElement.setAttribute('lang', target);
       if (typeof window.fpApplySoilLang === 'function') {
         window.fpApplySoilLang(target);
+        if (typeof fpRenderBaseNote === 'function') fpRenderBaseNote();
       }
     }
 
