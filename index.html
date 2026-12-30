@@ -8,7 +8,88 @@
   <title>FarmerPlan — Crop Planning, Knowledge & Agri Shop</title>
   <meta name="description" content="Calculate plant counts, succession planting, plot area (sq.m, rai, acre), expected yield, sow-plant-harvest dates, and ICS calendars." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23166534'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23bbf7d0' stroke-width='2'/%3E%3Ctext x='32' y='15' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EN%3C/text%3E%3Ctext x='32' y='56' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3ES%3C/text%3E%3Ctext x='11' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EW%3C/text%3E%3Ctext x='53' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EE%3C/text%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23dcfce7' font-size='13' font-weight='800'%3E366%3C/text%3E%3C/svg%3E" />
- <style>
+   /* Fullscreen Card Overlay สำหรับ Check pH และ Check N-P-K */
+  .fp-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 12px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .fp-modal-overlay.is-open {
+    display: flex;
+  }
+  .fp-modal-card {
+    width: 100%;
+    max-width: 540px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 10px auto 28px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    box-sizing: border-box;
+  }
+  .fp-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .fp-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #166534;
+    margin: 0;
+  }
+  .fp-modal-close {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  /* ปุ่มพับ/กางสูตรปุ๋ยรองพื้น */
+  .fp-base-toggle {
+    width: 100%;
+    text-align: left;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fp-base-panel {
+    display: none;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .fp-base-panel.is-open {
+    display: block;
+  }
+  <style>
   body { top: 0 !important; }
   .goog-te-banner-frame.skiptranslate,
   .goog-te-balloon-frame,
