@@ -3544,6 +3544,80 @@ panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       fpBindLangButtons();
     }
   })();
+    // เปิด-ปิดมุมเต็มจอ Check pH และ Check N-P-K
+  function fpOpenSoilView(mode) {
+    var phView = document.getElementById('fp-view-ph');
+    var npkView = document.getElementById('fp-view-npk');
+    if (phView) phView.classList.remove('is-open');
+    if (npkView) npkView.classList.remove('is-open');
+
+    var target = document.getElementById(mode === 'ph' ? 'fp-view-ph' : 'fp-view-npk');
+    if (target) {
+      target.classList.add('is-open');
+      document.body.style.overflow = 'hidden'; // ล็อกหน้าหลังไม่ให้เลื่อนซ้อน
+    }
+    if (typeof fpApplySoilLang === 'function') {
+      fpApplySoilLang(fpGetSoilLang());
+    }
+    fpRenderBaseNote();
+  }
+
+  function fpCloseSoilView(mode) {
+    var target = document.getElementById(mode === 'ph' ? 'fp-view-ph' : 'fp-view-npk');
+    if (target) target.classList.remove('is-open');
+    var anyOpen = document.querySelector('.fp-modal-overlay.is-open');
+    if (!anyOpen) document.body.style.overflow = '';
+  }
+
+  // พับ/กางสูตรปุ๋ยรองพื้น
+  function fpToggleBaseMix() {
+    var panel = document.getElementById('fp-base-panel');
+    var arrow = document.getElementById('fp-base-toggle-arrow');
+    if (!panel) return;
+    var isOpen = panel.classList.toggle('is-open');
+    if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
+    if (isOpen) fpRenderBaseNote();
+  }
+
+  // แสดงเนื้อหาสูตรปุ๋ยรองพื้น (TH / EN)
+  function fpRenderBaseNote() {
+    var box = document.getElementById('fp-base-content');
+    var lbl = document.getElementById('fp-base-toggle-label');
+    var tPh = document.getElementById('fp-title-ph');
+    var tNpk = document.getElementById('fp-title-npk');
+    var cPh = document.getElementById('fp-close-ph');
+    var cNpk = document.getElementById('fp-close-npk');
+
+    var lang = (typeof fpGetSoilLang === 'function') ? fpGetSoilLang() : 'th';
+    var isEn = (lang === 'en');
+
+    if (tPh) tPh.textContent = isEn ? 'Soil pH Check' : 'ตรวจค่า pH ดิน';
+    if (tNpk) tNpk.textContent = isEn ? 'N-P-K Fertilizer Calculator' : 'คำนวณปุ๋ย N-P-K';
+    if (cPh) cPh.textContent = isEn ? '× Close' : '× ปิด';
+    if (cNpk) cNpk.textContent = isEn ? '× Close' : '× ปิด';
+    if (lbl) lbl.textContent = isEn
+      ? '➕ Base Dressing Mix (Pre-planting)'
+      : '➕ ดูสูตรปุ๋ยรองพื้น (เตรียมแปลงก่อนปลูก)';
+
+    if (!box) return;
+    if (isEn) {
+      box.innerHTML =
+        '<strong>General Base Dressing Guideline (Per Rai)</strong>' +
+        '<ul style="margin:6px 0 0 18px;padding:0;">' +
+          '<li><strong>Compost / Well-rotted manure:</strong> 500–1,000 kg/rai (improves soil structure before tillage).</li>' +
+          '<li><strong>Acidic soil (pH &lt; 5.5):</strong> Apply agricultural lime or dolomite first according to the Check pH result.</li>' +
+          '<li><strong>Note:</strong> Base dressing is separate from top-dressing. Reduce chemical N/P slightly if heavy organic compost is applied.</li>' +
+        '</ul>';
+    } else {
+      box.innerHTML =
+        '<strong>แนวทางปุ๋ยรองพื้นเบื้องต้น (ต่อไร่)</strong>' +
+        '<ul style="margin:6px 0 0 18px;padding:0;">' +
+          '<li><strong>ปุ๋ยหมัก / ปุ๋ยคอกหมักสมบูรณ์:</strong> 500–1,000 ก.ก./ไร่ (หว่านคลุกดินก่อนไถเตรียมแปลง)</li>' +
+          '<li><strong>กรณีดินกรด (pH ต่ำกว่า 5.5):</strong> ปรับด้วยปูนขาวหรือโดโลไมท์ก่อนตามผลจากหน้า Check pH</li>' +
+          '<li><strong>ข้อควรจำ:</strong> ปุ๋ยรองพื้นเป็นฐานแยกจากปุ๋ยแต่งหน้า หากใส่ปุ๋ยคอกปริมาณมากสามารถลดปุ๋ยเคมี N/P ลงเล็กน้อย</li>' +
+        '</ul>';
+    }
+  }
 </script>
 <!-- v1.3.6 END: Guaranteed TH/EN Sync for v1.3.5 -->
 </body>
