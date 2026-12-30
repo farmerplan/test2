@@ -1230,18 +1230,87 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- v1.3.5 START: Soil Buttons -->
-<!--<div id="fp-soil-toolbar" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">-->
-    <!-- v1.3.5 START: Soil Buttons content to center-->
-    <div id="fp-soil-toolbar" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0;">
-  <button type="button" id="fp-btn-ph" onclick="fpToggleSoilPanel('ph')">
-    1. ตรวจค่า pH ดิน (ก.ก./ไร่)
-  </button>
-  <button type="button" id="fp-btn-npk" onclick="fpToggleSoilPanel('npk')">
-    2. ตรวจธาตุ N-P-K (ก.ก./ไร่)
-  </button>
+    <!-- แถบปุ่มบนหน้าหลัก -->
+<div id="fp-soil-toolbar" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0;">
+  <button type="button" id="fp-btn-open-ph" onclick="fpOpenSoilView('ph')">🌱 Check pH</button>
+  <button type="button" id="fp-btn-open-npk" onclick="fpOpenSoilView('npk')">🧪 Check N-P-K</button>
 </div>
-<!-- v1.3.5 END: Soil Buttons -->
+
+<!-- มุมเต็มจอ 1: Check pH -->
+<div id="fp-view-ph" class="fp-modal-overlay" onclick="if(event.target===this)fpCloseSoilView('ph')">
+  <div class="fp-modal-card">
+    <div class="fp-modal-header">
+      <h3 class="fp-modal-title" id="fp-title-ph">ตรวจค่า pH ดิน</h3>
+      <button type="button" class="fp-modal-close" id="fp-close-ph" onclick="fpCloseSoilView('ph')">× ปิด</button>
+    </div>
+    <div id="fp-mode-ph">
+      <label style="display:block;margin-bottom:8px;">
+        <span id="fp-lbl-ph-input">ค่า pH ที่วัดได้:</span>
+        <input type="number" id="fp-ph-input" step="0.1" min="3" max="10" value="6.2" style="width:90px;margin-left:6px;">
+      </label>
+      <button type="button" id="fp-btn-calc-ph" onclick="fpCalcPH()">วิเคราะห์ค่า pH</button>
+      <div id="fp-ph-result" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- มุมเต็มจอ 2: Check N-P-K (พร้อมปุ่มพับ/กางสูตรปุ๋ยรองพื้น) -->
+<div id="fp-view-npk" class="fp-modal-overlay" onclick="if(event.target===this)fpCloseSoilView('npk')">
+  <div class="fp-modal-card">
+    <div class="fp-modal-header">
+      <h3 class="fp-modal-title" id="fp-title-npk">คำนวณปุ๋ย N-P-K</h3>
+      <button type="button" class="fp-modal-close" id="fp-close-npk" onclick="fpCloseSoilView('npk')">× ปิด</button>
+    </div>
+    <div id="fp-mode-npk">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <label>พืช:
+          <select id="fp-crop-type">
+            <option value="cabbage" selected>กะหล่ำปลี</option>
+            <option value="chili">พริก</option>
+            <option value="corn">ข้าวโพด</option>
+          </select>
+        </label>
+        <label>พื้นที่แปลง (ไร่):
+          <input type="number" id="fp-npk-rai" step="0.1" min="0.1" value="1" style="width:75px;">
+        </label>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>แหล่งฟอสฟอรัส (P):
+          <select id="fp-p-source" onchange="fpCalcNPK()">
+            <option value="dap" selected>แดป (18-46-0)</option>
+            <option value="p1620">16-20-0 (แอมโมเนียมฟอสเฟต)</option>
+            <option value="p1515">15-15-15 (สูตรเสมอ)</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+        <label>N (%): <input type="number" id="fp-n-pct" step="0.01" min="0" max="5" value="0.08" style="width:72px;"></label>
+        <label>P (ppm): <input type="number" id="fp-p-ppm" step="1" min="0" max="200" value="12" style="width:72px;"></label>
+        <label>K (ppm): <input type="number" id="fp-k-ppm" step="1" min="0" max="500" value="65" style="width:72px;"></label>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" id="fp-btn-calc-npk" onclick="fpCalcNPK()">คำนวณปุ๋ย ก.ก./ไร่</button>
+      </div>
+
+      <!-- ผลลัพธ์หลัก + กล่องสูตรสำรอง 16-20-0 (v1.3.9) -->
+      <div id="fp-npk-result" style="margin-top:12px;"></div>
+
+      <!-- ปุ่มพับ/กาง: สูตรปุ๋ยรองพื้น (ก่อนปลูก / เตรียมแปลง) -->
+      <button type="button" id="fp-base-toggle-btn" class="fp-base-toggle" onclick="fpToggleBaseMix()">
+        <span id="fp-base-toggle-label">➕ ดูสูตรปุ๋ยรองพื้น (เตรียมแปลงก่อนปลูก)</span>
+        <span id="fp-base-toggle-arrow">▼</span>
+      </button>
+      <div id="fp-base-panel" class="fp-base-panel">
+        <div id="fp-base-content">
+          <!-- เติมข้อความ 2 ภาษาอัตโนมัติผ่าน fpRenderBaseNote() -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
     <!-- Top Header -->
     <header class="top-header">
       <div class="brand-left">
